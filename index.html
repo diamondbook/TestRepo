@@ -1,0 +1,2129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--
+  ============================================================================
+  AnantaAGI — anantaagi.com  ·  v1.0  ·  single-file build (no build step)
+  ============================================================================
+  SECTION MAP  (each §NN below maps 1:1 to a future Next.js component)
+
+    <Nav/>                    #nav          fixed header + mobile sheet
+    §01 <Hero/>               #hero         category line, CTA, hero film slot
+    §02 <RuntimeNucleus/>     #runtime      SIGNATURE ELEMENT — SVG diagram
+        <PersonaLoop/>        (inside §02)  See/Hear -> ... -> Remember
+    §03 <ShowWhileTalking/>   #show         interactive choreography demo
+    §04 <ConversationToAction/> #action     Sania flow + Sakshi receipt
+    §05 <PersonaGrid/>        #personas     6 featured + strategic row
+    §06 <Embodiments/>        #embodiments  device tabs, one persona
+    §07 <EnterpriseControl/>  #enterprise   policy, receipts, deployment
+    §08 <Integrations/>       #integrations connector categories
+    §09 <Proof/>              #company      proven / building / to prove
+    §10 <DemandCapture/>      #demo         form (stub handler) + partner CTA
+    <SiteFooter/>             #footer
+
+  DATA that should become CMS collections in phase 2:
+    - persona cards (§05)      -> data-persona blocks
+    - runtime layers (§02)     -> .layer-btn[data-desc] (single source of truth)
+    - choreography scripts (§03) -> SCENES object in the script block
+    - action flow steps (§04)  -> .flow__step markup
+    - proof entries (§09)      -> .proof__col li
+
+  MEDIA: every visual is a labelled slot: [data-asset-slot]. Swap the <figure>
+  for <video>/<img> keeping the same data-asset-slot id. Nothing else changes.
+
+  ANALYTICS: single track(name, payload) stub -> console. Wire in phase 2.
+  ============================================================================
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AnantaAGI — The Runtime for Physical AI Personas</title>
+<meta name="description" content="AnantaAGI gives AI a governed Persona: it appears in your space, converses, shows the right content while it speaks, takes approved actions in your enterprise systems, and leaves a receipt for every one. One Persona, configured once, deployed everywhere.">
+<meta name="theme-color" content="#080B0D">
+<link rel="canonical" href="https://anantaagi.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AnantaAGI">
+<meta property="og:title" content="AnantaAGI — The Runtime for Physical AI Personas">
+<meta property="og:description" content="Give AI a Persona. Put it to work in the physical world. It listens. It sees. It shows. It acts — every action under policy, every outcome observable.">
+<meta property="og:url" content="https://anantaagi.com/">
+<meta property="og:image" content="https://anantaagi.com/og/ananta-og-01.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AnantaAGI — The Runtime for Physical AI Personas">
+<meta name="twitter:description" content="Give AI a Persona. Put it to work in the physical world.">
+<meta name="twitter:image" content="https://anantaagi.com/og/ananta-og-01.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080B0D'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23E9C08D' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%2369C9B6' stroke-width='1' stroke-dasharray='2 3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "AnantaAGI Private Limited",
+  "alternateName": "AnantaAGI",
+  "url": "https://anantaagi.com/",
+  "description": "Persona Runtime company for Physical AI. AnantaAGI gives AI a governed Persona that appears in physical spaces, converses, shows relevant content while speaking, takes approved actions in enterprise systems, and leaves auditable receipts.",
+  "foundingDate": "2025",
+  "address": [
+    { "@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressCountry": "IN" },
+    { "@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE" }
+  ],
+  "areaServed": ["IN", "AE", "SA", "BH"],
+  "knowsAbout": ["Physical AI", "Persona Runtime", "Conversational AI", "AI governance", "Spatial computing"]
+}
+</script>
+<style>
+/* ═══ 00 · TOKENS ═════════════════════════════════════════════════════════ */
+:root{
+  /* colour — 6 deliberate values. warm = presence/human. cool = runtime/evidence. */
+  --ink:#080B0D;
+  --surface:#0E1417;
+  --surface-2:#151D21;
+  --text:#E8EFF1;
+  --muted:#93A4AA;
+  --lamp:#E9C08D;
+  --runtime:#69C9B6;
+
+  --line:rgba(198,214,219,.13);
+  --line-strong:rgba(198,214,219,.26);
+  --lamp-dim:rgba(233,192,141,.13);
+  --runtime-dim:rgba(105,201,182,.13);
+
+  /* type */
+  --f-display:'Instrument Serif','Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --f-body:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  --t-hero:clamp(2.6rem,7.2vw,5.4rem);
+  --t-h2:clamp(2rem,4.4vw,3.4rem);
+  --t-h3:clamp(1.15rem,1.9vw,1.45rem);
+  --t-lede:clamp(1.02rem,1.55vw,1.28rem);
+  --t-body:clamp(.95rem,1.1vw,1.02rem);
+  --t-mono:.7rem;
+
+  /* motion — ONE easing family */
+  --ease:cubic-bezier(.22,.68,.24,1);
+  --fast:180ms; --med:380ms; --slow:720ms;
+
+  /* space */
+  --gut:clamp(20px,4vw,56px);
+  --sec:clamp(72px,10vw,140px);
+  --max:1300px;
+  --r:14px;
+}
+
+/* ═══ 01 · RESET ══════════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--f-body);
+  font-size:var(--t-body);line-height:1.62;-webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;overflow-x:hidden}
+img,svg,video{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;font-weight:400;letter-spacing:-.015em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px;border-radius:4px}
+::selection{background:var(--lamp);color:var(--ink)}
+
+/* ═══ 02 · PRIMITIVES ═════════════════════════════════════════════════════ */
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+.mono{font-family:var(--f-mono);font-size:var(--t-mono);letter-spacing:.13em;
+  text-transform:uppercase;color:var(--muted)}
+.serif{font-family:var(--f-display);font-weight:400;letter-spacing:-.02em;line-height:1.06}
+.lede{font-size:var(--t-lede);line-height:1.55;color:var(--muted);max-width:60ch}
+.hr{height:1px;background:var(--line);border:0;margin:0}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--lamp);color:var(--ink);
+  padding:12px 20px;border-radius:0 0 10px 0;font-family:var(--f-mono);font-size:.78rem}
+.skip:focus{left:0}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* section chrome */
+.sec{position:relative;padding-block:var(--sec);border-top:1px solid var(--line)}
+.sec__head{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,64px);
+  align-items:start;margin-bottom:clamp(36px,5vw,68px)}
+.sec__num{font-family:var(--f-mono);font-size:var(--t-mono);letter-spacing:.13em;color:var(--muted);
+  padding-top:.7em;white-space:nowrap}
+.sec__num b{color:var(--runtime);font-weight:500}
+.sec__title{font-family:var(--f-display);font-size:var(--t-h2);line-height:1.04;letter-spacing:-.025em;
+  max-width:19ch;margin-bottom:.5em}
+.sec__lede{max-width:62ch;color:var(--muted);font-size:var(--t-lede);line-height:1.55}
+@media (max-width:760px){
+  .sec__head{grid-template-columns:1fr;gap:14px}
+  .sec__num{padding-top:0}
+}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:.86em 1.5em;border-radius:100px;
+  border:1px solid transparent;cursor:pointer;font-size:.94rem;letter-spacing:-.005em;
+  transition:transform var(--fast) var(--ease),background var(--fast) var(--ease),
+             border-color var(--fast) var(--ease),color var(--fast) var(--ease);
+  background:none;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn--primary{background:var(--lamp);color:#12100C;font-weight:500}
+.btn--primary:hover{background:#F2CE9F}
+.btn--ghost{border-color:var(--line-strong);color:var(--text)}
+.btn--ghost:hover{border-color:var(--lamp);color:var(--lamp)}
+.btn--sm{padding:.6em 1.1em;font-size:.85rem}
+.btn .arw{transition:transform var(--fast) var(--ease)}
+.btn:hover .arw{transform:translateX(3px)}
+
+/* status badges — honest capability labelling */
+.badge{display:inline-flex;align-items:center;gap:.45em;font-family:var(--f-mono);font-size:.62rem;
+  letter-spacing:.14em;text-transform:uppercase;padding:.35em .7em;border-radius:100px;
+  border:1px solid var(--line-strong);color:var(--muted);white-space:nowrap}
+.badge::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.badge--now{color:var(--runtime);border-color:rgba(105,201,182,.4);background:var(--runtime-dim)}
+.badge--next{color:var(--lamp);border-color:rgba(233,192,141,.34);background:var(--lamp-dim)}
+.badge--strategic{color:var(--muted)}
+.badge--strategic::before{background:none;box-shadow:inset 0 0 0 1px currentColor;width:5px;height:5px}
+
+/* card surface */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  transition:border-color var(--med) var(--ease),background var(--med) var(--ease),
+             transform var(--med) var(--ease)}
+.card:hover{border-color:var(--line-strong)}
+
+/* ═══ 03 · MEDIA SLOT SYSTEM ══════════════════════════════════════════════ */
+.slot{position:relative;margin:0;border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;aspect-ratio:var(--ar,16/9);
+  background:
+    radial-gradient(130% 100% at 18% 0%, rgba(233,192,141,.11), transparent 58%),
+    radial-gradient(100% 90% at 100% 100%, rgba(105,201,182,.09), transparent 60%),
+    var(--surface);
+  isolation:isolate}
+.slot::before{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(120% 100% at 50% 50%, #000, transparent 78%);
+  mask-image:radial-gradient(120% 100% at 50% 50%, #000, transparent 78%)}
+.slot::after{content:"";position:absolute;left:50%;top:50%;width:clamp(46px,14%,86px);aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;
+  border:1px solid var(--line-strong);
+  box-shadow:0 0 0 1px rgba(233,192,141,.08) inset, 0 0 60px rgba(233,192,141,.10)}
+.slot__label{position:absolute;left:10px;bottom:10px;right:10px;font-family:var(--f-mono);
+  font-size:.61rem;line-height:1.5;letter-spacing:.06em;color:var(--muted);
+  background:rgba(8,11,13,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border:1px solid var(--line);border-radius:8px;padding:.5em .7em;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot--portrait{--ar:3/4}
+.slot--tall{--ar:4/5}
+
+/* ═══ 04 · NAV ════════════════════════════════════════════════════════════ */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;transition:background var(--med) var(--ease),
+  border-color var(--med) var(--ease),backdrop-filter var(--med) var(--ease);
+  border-bottom:1px solid transparent}
+.nav.is-stuck{background:rgba(8,11,13,.82);backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom-color:var(--line)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:1.28rem;
+  letter-spacing:-.01em;line-height:1}
+.brand__mark{width:22px;height:22px;flex:none}
+.brand em{font-style:normal;color:var(--muted)}
+.nav__links{display:flex;align-items:center;gap:clamp(14px,2vw,30px)}
+.nav__links a{font-size:.88rem;color:var(--muted);transition:color var(--fast) var(--ease);
+  position:relative;padding-block:6px}
+.nav__links a:hover,.nav__links a[aria-current="true"]{color:var(--text)}
+.nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:var(--lamp);transform:scaleX(0);transform-origin:left;
+  transition:transform var(--med) var(--ease)}
+.nav__links a:hover::after,.nav__links a[aria-current="true"]::after{transform:scaleX(1)}
+.nav__cta{display:flex;align-items:center;gap:10px}
+.nav__burger{display:none;width:42px;height:42px;border:1px solid var(--line-strong);
+  border-radius:10px;background:none;cursor:pointer;place-items:center}
+.nav__burger span{display:block;width:16px;height:1px;background:var(--text);position:relative}
+.nav__burger span::before,.nav__burger span::after{content:"";position:absolute;left:0;width:16px;
+  height:1px;background:var(--text);transition:transform var(--fast) var(--ease)}
+.nav__burger span::before{top:-5px}.nav__burger span::after{top:5px}
+.nav[data-open="true"] .nav__burger span{background:transparent}
+.nav[data-open="true"] .nav__burger span::before{transform:translateY(5px) rotate(45deg)}
+.nav[data-open="true"] .nav__burger span::after{transform:translateY(-5px) rotate(-45deg)}
+.nav__sheet{display:none}
+@media (max-width:900px){
+  .nav__links{display:none}
+  .nav__burger{display:grid}
+  .nav__cta .btn--primary{display:none}
+  .nav.is-stuck,.nav[data-open="true"]{background:rgba(8,11,13,.94);backdrop-filter:blur(14px)}
+  .nav__sheet{display:block;overflow:hidden;max-height:0;transition:max-height var(--med) var(--ease);
+    border-top:1px solid transparent}
+  .nav[data-open="true"] .nav__sheet{max-height:70vh;overflow-y:auto;border-top-color:var(--line)}
+  .nav__sheet ul{padding:14px 0 22px;display:grid;gap:2px}
+  .nav__sheet a{display:block;padding:13px 0;font-size:1.05rem;border-bottom:1px solid var(--line)}
+  .nav__sheet .btn{width:100%;justify-content:center;margin-top:16px}
+}
+
+/* ═══ 05 · §01 HERO ═══════════════════════════════════════════════════════ */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding-top:110px;padding-bottom:clamp(40px,7vw,80px);overflow:hidden}
+.amb{position:absolute;inset:0;pointer-events:none;z-index:0}
+.amb__lamp{position:absolute;left:50%;top:-10%;width:min(1100px,120vw);aspect-ratio:1;
+  transform:translateX(-50%);
+  background:radial-gradient(circle, rgba(233,192,141,.16) 0%, rgba(233,192,141,.05) 34%, transparent 66%)}
+.amb__floor{position:absolute;left:50%;bottom:-42vh;width:280vw;height:100vh;transform:translateX(-50%) perspective(760px) rotateX(76deg);
+  background-image:
+    linear-gradient(to right, rgba(198,214,219,.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(198,214,219,.14) 1px, transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:linear-gradient(to top, #000 0%, transparent 62%);
+  mask-image:linear-gradient(to top, #000 0%, transparent 62%);
+  animation:drift 26s linear infinite}
+@keyframes drift{to{background-position:0 64px}}
+.amb__presence{position:absolute;left:50%;bottom:6vh;width:min(360px,52vw);height:62vh;
+  transform:translateX(-50%);border-radius:50% 50% 44% 44%/60% 60% 40% 40%;
+  background:radial-gradient(60% 70% at 50% 42%, rgba(233,192,141,.10), transparent 72%);
+  filter:blur(22px);animation:breathe 9s var(--ease) infinite}
+@keyframes breathe{0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}
+  50%{opacity:1;transform:translateX(-50%) scale(1.045)}}
+.hero__in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
+  gap:clamp(28px,4.5vw,64px);align-items:center}
+.hero__eyebrow{display:inline-flex;align-items:center;gap:.7em;margin-bottom:clamp(18px,2.6vw,26px)}
+.hero__eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--runtime);
+  box-shadow:0 0 0 4px var(--runtime-dim);flex:none}
+h1.hero__h{font-family:var(--f-display);font-size:var(--t-hero);line-height:.98;letter-spacing:-.03em;
+  margin-bottom:clamp(18px,2.4vw,26px);max-width:15ch}
+h1.hero__h i{font-style:italic;color:var(--lamp)}
+.hero__sub{font-size:var(--t-lede);line-height:1.55;color:var(--muted);max-width:52ch;
+  margin-bottom:clamp(26px,3.4vw,34px)}
+.hero__sub b{color:var(--text);font-weight:400}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:clamp(30px,4vw,44px)}
+.hero__verbs{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:20px;
+  max-width:56ch}
+.verb{display:flex;align-items:baseline;gap:.5em;padding:.42em .8em;border:1px solid var(--line);
+  border-radius:100px;background:rgba(21,29,33,.5)}
+.verb b{font-family:var(--f-display);font-size:1.02rem;font-weight:400;letter-spacing:-.01em}
+.verb span{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted)}
+.hero__media{position:relative}
+.hero__media .slot{box-shadow:0 40px 90px -50px rgba(0,0,0,.9)}
+.hero__caption{display:flex;justify-content:space-between;gap:14px;margin-top:12px;flex-wrap:wrap}
+@media (max-width:980px){
+  .hero__in{grid-template-columns:1fr;gap:34px}
+  .hero{min-height:auto;padding-top:104px}
+  .amb__presence{display:none}
+}
+
+/* ═══ 06 · §02 RUNTIME NUCLEUS (signature element) ════════════════════════ */
+.nucleus{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:clamp(24px,4vw,58px);align-items:center}
+.nucleus__stage{position:relative}
+.nucleus__svg{width:100%;height:auto;overflow:visible}
+.n-ring{fill:none;stroke:var(--line);stroke-width:1}
+.n-ring--dash{stroke-dasharray:3 7;stroke:rgba(105,201,182,.3)}
+.n-spoke{stroke:var(--line);stroke-width:1;stroke-dasharray:var(--len,300);
+  stroke-dashoffset:var(--len,300);transition:stroke-dashoffset 900ms var(--ease)}
+.is-drawn .n-spoke{stroke-dashoffset:0}
+.n-core circle{transition:r var(--med) var(--ease)}
+.n-core__glow{fill:url(#coreGlow)}
+.n-core__label{font-family:var(--f-display);font-size:26px;fill:var(--text);text-anchor:middle;
+  letter-spacing:-.02em}
+.n-core__sub{font-family:var(--f-mono);font-size:9px;fill:var(--muted);text-anchor:middle;
+  letter-spacing:.2em}
+.n-node{cursor:pointer;opacity:0;transform-box:fill-box;transform-origin:center;
+  transition:opacity 500ms var(--ease)}
+.is-drawn .n-node{opacity:1}
+.n-node circle{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1;
+  transition:stroke var(--fast) var(--ease),fill var(--fast) var(--ease)}
+.n-node text{font-family:var(--f-mono);font-size:8.6px;fill:var(--muted);letter-spacing:.09em;
+  text-transform:uppercase;transition:fill var(--fast) var(--ease)}
+.n-node .n-glyph{stroke:var(--muted);fill:none;stroke-width:1.2;stroke-linecap:round;
+  transition:stroke var(--fast) var(--ease)}
+.n-node:hover circle,.n-node.is-active circle{stroke:var(--lamp);fill:rgba(233,192,141,.1)}
+.n-node:hover text,.n-node.is-active text{fill:var(--text)}
+.n-node:hover .n-glyph,.n-node.is-active .n-glyph{stroke:var(--lamp)}
+.n-node:focus{outline:none}
+.n-node:focus-visible circle{stroke:var(--lamp);stroke-width:2}
+.nucleus__panel{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);
+  padding:clamp(20px,2.6vw,30px);min-height:190px;display:flex;flex-direction:column;gap:12px}
+.nucleus__panel h3{font-family:var(--f-display);font-size:1.7rem;letter-spacing:-.02em;line-height:1.1}
+.nucleus__panel p{color:var(--muted);font-size:.97rem}
+.layer-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:20px}
+.layer-btn{text-align:left;background:none;border:1px solid var(--line);border-radius:9px;
+  padding:.6em .75em;cursor:pointer;font-family:var(--f-mono);font-size:.63rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);
+  transition:color var(--fast) var(--ease),border-color var(--fast) var(--ease),
+             background var(--fast) var(--ease)}
+.layer-btn:hover{color:var(--text);border-color:var(--line-strong)}
+.layer-btn[aria-pressed="true"]{color:var(--lamp);border-color:rgba(233,192,141,.4);
+  background:var(--lamp-dim)}
+/* persona loop strip */
+.loop{margin-top:clamp(44px,6vw,74px);border-top:1px solid var(--line);padding-top:clamp(26px,3.4vw,38px)}
+.loop__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 20px;margin-bottom:22px}
+.loop__track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.loop__step{position:relative;border:1px solid var(--line);border-radius:11px;padding:14px 13px 16px;
+  background:var(--surface);transition:border-color var(--med) var(--ease),background var(--med) var(--ease)}
+.loop__step.is-lit{border-color:rgba(105,201,182,.45);background:rgba(105,201,182,.07)}
+.loop__step b{display:block;font-family:var(--f-display);font-size:1.08rem;letter-spacing:-.01em;
+  margin-bottom:5px;line-height:1.15}
+.loop__step span{font-size:.79rem;color:var(--muted);line-height:1.45;display:block}
+.loop__step i{position:absolute;top:10px;right:12px;font-family:var(--f-mono);font-size:.58rem;
+  font-style:normal;color:var(--muted);letter-spacing:.1em}
+@media (max-width:1080px){
+  .nucleus{grid-template-columns:1fr}
+  .nucleus__stage{max-width:600px;margin-inline:auto;width:100%}
+}
+@media (max-width:860px){.loop__track{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){
+  .loop__track{grid-template-columns:1fr}
+  .layer-list{grid-template-columns:1fr}
+}
+
+/* ═══ 07 · §03 SHOW WHILE TALKING ═════════════════════════════════════════ */
+.show{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:clamp(18px,2.4vw,26px);align-items:stretch}
+.persona-pane{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);
+  display:flex;flex-direction:column;overflow:hidden}
+.persona-pane__top{display:flex;align-items:center;gap:12px;padding:14px 16px;
+  border-bottom:1px solid var(--line)}
+.avatar{width:38px;height:38px;border-radius:50%;flex:none;border:1px solid var(--line-strong);
+  background:radial-gradient(70% 70% at 50% 30%, rgba(233,192,141,.32), rgba(21,29,33,1));
+  position:relative}
+.avatar::after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;
+  border-radius:50%;background:var(--runtime);border:2px solid var(--surface)}
+.persona-pane__name{font-family:var(--f-display);font-size:1.12rem;line-height:1.15}
+.persona-pane__role{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted)}
+.caption{flex:1;padding:18px 16px;display:flex;flex-direction:column;gap:12px;min-height:230px}
+.caption__line{font-size:1.02rem;line-height:1.55}
+.caption__line.is-visitor{color:var(--lamp);font-family:var(--f-display);font-size:1.35rem;
+  letter-spacing:-.01em;line-height:1.2}
+.caption__line.is-persona{color:var(--text)}
+.caption__cursor{display:inline-block;width:.5ch;height:1.05em;vertical-align:-.16em;
+  background:var(--lamp);animation:blink 1.05s steps(2) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.persona-pane__wave{display:flex;align-items:flex-end;gap:3px;height:20px;padding:0 16px 16px}
+.persona-pane__wave i{display:block;width:3px;background:var(--line-strong);border-radius:2px;height:20%}
+.persona-pane.is-speaking .persona-pane__wave i{background:var(--lamp);animation:wv .9s var(--ease) infinite}
+.persona-pane__wave i:nth-child(2n){animation-delay:.12s}
+.persona-pane__wave i:nth-child(3n){animation-delay:.26s}
+.persona-pane__wave i:nth-child(5n){animation-delay:.4s}
+@keyframes wv{0%,100%{height:18%}50%{height:100%}}
+.screen{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.screen__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 14px;border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:.6rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.latency{color:var(--runtime);display:inline-flex;align-items:center;gap:.45em}
+.latency::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--runtime)}
+.screen__body{flex:1;padding:clamp(16px,2vw,22px);display:grid;gap:14px;align-content:start;
+  animation:recompose var(--med) var(--ease)}
+@keyframes recompose{from{opacity:0;transform:translateY(10px) scale(.994)}to{opacity:1;transform:none}}
+.scr-title{font-family:var(--f-display);font-size:1.5rem;letter-spacing:-.02em;line-height:1.12}
+.scr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.scr-tile{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface-2);
+  display:grid;gap:5px}
+.scr-tile b{font-size:.92rem;font-weight:500}
+.scr-tile span{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.09em;color:var(--muted);
+  text-transform:uppercase}
+.scr-rows{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;
+  overflow:hidden}
+.scr-row{display:flex;justify-content:space-between;gap:14px;padding:10px 12px;background:var(--surface-2);
+  font-size:.86rem}
+.scr-row b{font-weight:500}
+.scr-row span{color:var(--muted);font-family:var(--f-mono);font-size:.7rem;text-align:right}
+.scr-plan{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);
+  aspect-ratio:16/7;overflow:hidden}
+.scr-plan svg{width:100%;height:100%}
+.ask-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(18px,2.4vw,24px);align-items:center}
+.ask{border:1px solid var(--line-strong);border-radius:100px;background:none;cursor:pointer;
+  padding:.58em 1.05em;font-size:.86rem;color:var(--muted);
+  transition:color var(--fast) var(--ease),border-color var(--fast) var(--ease),
+             background var(--fast) var(--ease)}
+.ask:hover{color:var(--text);border-color:var(--lamp)}
+.ask[aria-pressed="true"]{background:var(--lamp);border-color:var(--lamp);color:#12100C}
+.mastery{margin-top:18px;display:flex;align-items:flex-start;gap:12px;color:var(--muted);
+  font-size:.88rem;border-left:1px solid var(--lamp);padding-left:14px;max-width:70ch}
+.pullquote{margin:clamp(40px,5vw,64px) 0 0;border-top:1px solid var(--line);padding-top:clamp(26px,3vw,34px);
+  display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,64px)}
+.pullquote blockquote{margin:0;font-family:var(--f-display);font-size:clamp(1.5rem,3.1vw,2.35rem);
+  line-height:1.18;letter-spacing:-.02em;max-width:24ch}
+.pullquote cite{display:block;margin-top:14px;font-style:normal}
+@media (max-width:940px){.show{grid-template-columns:1fr}}
+@media (max-width:760px){.pullquote{grid-template-columns:1fr;gap:12px}}
+
+/* ═══ 08 · §04 CONVERSATION → ACTION ══════════════════════════════════════ */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--line)}
+.flow__step{background:var(--surface);padding:clamp(16px,1.8vw,20px);display:grid;
+  gap:8px;align-content:start;position:relative}
+.flow__t{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.1em;color:var(--runtime)}
+.flow__step h3{font-family:var(--f-display);font-size:1.22rem;line-height:1.14;letter-spacing:-.015em}
+.flow__step p{font-size:.83rem;color:var(--muted);line-height:1.5}
+.flow__step .tag{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:.3em .5em;justify-self:start}
+.flow__bar{height:2px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:2px}
+.flow__bar i{display:block;height:100%;background:var(--lamp);width:0;
+  transition:width 900ms var(--ease)}
+.is-drawn .flow__bar i{width:var(--w,40%)}
+.receipt{margin-top:clamp(18px,2.4vw,26px);border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg, rgba(105,201,182,.05), transparent 40%),var(--surface);
+  overflow:hidden}
+.receipt__top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:14px 18px;
+  border-bottom:1px solid var(--line);align-items:center}
+.receipt__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;
+  background:var(--line)}
+.receipt__cell{background:var(--surface);padding:14px 18px;display:grid;gap:4px}
+.receipt__cell dt{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted)}
+.receipt__cell dd{margin:0;font-family:var(--f-mono);font-size:.8rem;color:var(--text);word-break:break-word}
+.receipt__cell dd.ok{color:var(--runtime)}
+@media (max-width:1080px){.flow{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.flow{grid-template-columns:1fr}}
+
+/* ═══ 09 · §05 PERSONAS ═══════════════════════════════════════════════════ */
+.persona-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,20px)}
+.pcard{display:flex;flex-direction:column;overflow:hidden;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r)}
+.pcard:hover{border-color:var(--line-strong)}
+.pcard__media{position:relative}
+.pcard__media .slot{border:0;border-radius:0;border-bottom:1px solid var(--line)}
+.pcard__badge{position:absolute;top:12px;left:12px;z-index:2;background:rgba(8,11,13,.7);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pcard__body{padding:clamp(16px,1.9vw,22px);display:grid;gap:10px;align-content:start;flex:1}
+.pcard__name{font-family:var(--f-display);font-size:1.55rem;letter-spacing:-.02em;line-height:1.06}
+.pcard__role{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--runtime)}
+.pcard__problem{font-size:.92rem;color:var(--muted);line-height:1.55}
+.pcard__hook{font-family:var(--f-display);font-style:italic;font-size:1.12rem;color:var(--lamp);
+  line-height:1.3;border-top:1px solid var(--line);padding-top:12px;letter-spacing:-.01em}
+.pcard__more{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--med) var(--ease)}
+.pcard[data-open="true"] .pcard__more{grid-template-rows:1fr}
+.pcard__more > div{overflow:hidden}
+.pcard__dl{display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--line);margin-top:2px}
+.pcard__dl div{display:grid;gap:3px}
+.pcard__dl dt{font-family:var(--f-mono);font-size:.57rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted)}
+.pcard__dl dd{margin:0;font-size:.87rem;line-height:1.5;color:var(--text)}
+.pcard__toggle{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:.5em;
+  background:none;border:0;cursor:pointer;color:var(--muted);font-family:var(--f-mono);font-size:.63rem;
+  letter-spacing:.13em;text-transform:uppercase;transition:color var(--fast) var(--ease);
+  justify-self:start}
+.pcard__toggle:hover{color:var(--lamp)}
+.pcard__toggle .chev{transition:transform var(--med) var(--ease)}
+.pcard[data-open="true"] .pcard__toggle .chev{transform:rotate(180deg)}
+.strategic{margin-top:clamp(24px,3vw,34px);border-top:1px solid var(--line);padding-top:24px}
+.strategic__row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.scard{border:1px dashed var(--line-strong);border-radius:11px;padding:14px;background:none;
+  display:grid;gap:6px;align-content:start}
+.scard b{font-family:var(--f-display);font-size:1.06rem;font-weight:400;letter-spacing:-.01em}
+.scard span{font-size:.79rem;color:var(--muted);line-height:1.45}
+@media (max-width:1000px){.persona-grid{grid-template-columns:repeat(2,1fr)}
+  .strategic__row{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.persona-grid{grid-template-columns:1fr}
+  .strategic__row{grid-template-columns:1fr}}
+
+/* ═══ 10 · §06 EMBODIMENTS ════════════════════════════════════════════════ */
+.emb{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,3.6vw,54px);
+  align-items:center}
+.emb__tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.emb__tab{border:1px solid var(--line);background:none;border-radius:100px;padding:.5em 1em;
+  cursor:pointer;font-size:.84rem;color:var(--muted);
+  transition:color var(--fast) var(--ease),border-color var(--fast) var(--ease),background var(--fast) var(--ease)}
+.emb__tab:hover{color:var(--text);border-color:var(--line-strong)}
+.emb__tab[aria-selected="true"]{background:var(--surface-2);border-color:var(--lamp);color:var(--lamp)}
+.emb__tab--future{border-style:dashed}
+.emb__stage{border:1px solid var(--line);border-radius:var(--r);background:
+  radial-gradient(120% 90% at 50% 12%, rgba(233,192,141,.09), transparent 62%),var(--surface);
+  aspect-ratio:16/10;display:grid;place-items:center;padding:clamp(20px,3vw,40px);position:relative;
+  overflow:hidden}
+.emb__stage::after{content:"";position:absolute;left:50%;bottom:11%;width:62%;height:14%;
+  transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side, rgba(233,192,141,.15), transparent)}
+.emb__device{width:min(100%,420px);height:100%;position:relative;z-index:1;
+  animation:recompose var(--med) var(--ease)}
+.emb__device svg{width:100%;height:100%}
+.dv-body{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1.5}
+.dv-screen{fill:rgba(233,192,141,.09);stroke:rgba(233,192,141,.35);stroke-width:1}
+.dv-line{stroke:var(--line-strong);stroke-width:1.5;fill:none}
+.dv-dash{stroke:var(--line-strong);stroke-width:1.5;fill:none;stroke-dasharray:5 6}
+.dv-figure{fill:rgba(233,192,141,.55)}
+.emb__desc{margin-top:20px;display:grid;gap:14px}
+.emb__desc h3{font-family:var(--f-display);font-size:1.6rem;letter-spacing:-.02em}
+.emb__const{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);
+  border-radius:11px;overflow:hidden;margin-top:6px}
+.emb__const div{background:var(--surface);padding:11px 14px;display:flex;justify-content:space-between;
+  gap:14px;font-size:.85rem}
+.emb__const dt{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--muted);align-self:center}
+.emb__const dd{margin:0;text-align:right}
+@media (max-width:940px){.emb{grid-template-columns:1fr}}
+
+/* ═══ 11 · §07 ENTERPRISE ═════════════════════════════════════════════════ */
+.ent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,18px)}
+.ent{padding:clamp(20px,2.2vw,26px);display:grid;gap:11px;align-content:start}
+.ent__icon{width:30px;height:30px;stroke:var(--runtime);fill:none;stroke-width:1.3;
+  stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
+.ent h3{font-family:var(--f-display);font-size:1.34rem;letter-spacing:-.02em;line-height:1.14}
+.ent p{font-size:.89rem;color:var(--muted);line-height:1.55}
+.ent ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ent li{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:.32em .55em}
+.ent li.now{color:var(--runtime);border-color:rgba(105,201,182,.34)}
+.ent li.pilot{color:var(--lamp);border-color:rgba(233,192,141,.3)}
+@media (max-width:960px){.ent-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.ent-grid{grid-template-columns:1fr}}
+
+/* ═══ 12 · §08 INTEGRATIONS ═══════════════════════════════════════════════ */
+.int-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.int{background:var(--surface);padding:clamp(16px,2vw,22px);display:grid;gap:6px;align-content:start;
+  transition:background var(--fast) var(--ease)}
+.int:hover{background:var(--surface-2)}
+.int b{font-size:.98rem;font-weight:500}
+.int span{font-size:.8rem;color:var(--muted);line-height:1.45}
+.int i{font-family:var(--f-mono);font-size:.57rem;letter-spacing:.12em;color:var(--runtime);
+  font-style:normal}
+
+/* ═══ 13 · §09 PROOF ══════════════════════════════════════════════════════ */
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,22px)}
+.proof__col{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);
+  padding:clamp(18px,2.2vw,26px);display:grid;gap:14px;align-content:start}
+.proof__col h3{font-family:var(--f-display);font-size:1.5rem;letter-spacing:-.02em;
+  display:flex;align-items:center;gap:.5em}
+.proof__col h3::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.proof__col--proven h3{color:var(--runtime)}
+.proof__col--building h3{color:var(--lamp)}
+.proof__col--prove h3{color:var(--muted)}
+.proof__col li{display:grid;gap:3px;padding-block:9px;border-top:1px solid var(--line)}
+.proof__col li b{font-size:.92rem;font-weight:500}
+.proof__col li span{font-size:.79rem;color:var(--muted);line-height:1.45}
+.proof__note{margin-top:16px;font-size:.79rem;color:var(--muted)}
+.moat{margin-top:clamp(34px,4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(20px,3vw,44px);align-items:center;border-top:1px solid var(--line);
+  padding-top:clamp(28px,3.4vw,42px)}
+.moat blockquote{margin:0;font-family:var(--f-display);font-size:clamp(1.7rem,3.4vw,2.6rem);
+  line-height:1.14;letter-spacing:-.025em}
+.moat blockquote i{font-style:italic;color:var(--lamp)}
+@media (max-width:940px){.proof{grid-template-columns:1fr}.moat{grid-template-columns:1fr}}
+
+/* ═══ 14 · §10 CONVERSION ═════════════════════════════════════════════════ */
+.demo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(26px,4vw,64px);
+  align-items:start}
+.form{display:grid;gap:14px}
+.form__row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted)}
+.field label .req{color:var(--lamp)}
+.field input,.field select{background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:.82em .9em;font-size:.94rem;width:100%;
+  transition:border-color var(--fast) var(--ease),background var(--fast) var(--ease)}
+.field input:hover,.field select:hover{border-color:var(--line-strong)}
+.field input:focus,.field select:focus{border-color:var(--lamp);outline:none;background:var(--surface-2)}
+.field select{appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2393A4AA' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:34px}
+.field .err{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.06em;color:#F0A98A;min-height:0}
+.field[data-invalid="true"] input,.field[data-invalid="true"] select{border-color:#C97A5A}
+.form__foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:6px}
+.form__status{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.08em;color:var(--runtime)}
+.demo__aside{display:grid;gap:18px}
+.demo__list li{display:grid;gap:3px;padding-block:12px;border-top:1px solid var(--line)}
+.demo__list b{font-size:.94rem;font-weight:500}
+.demo__list span{font-size:.82rem;color:var(--muted)}
+.partner{border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,2.4vw,28px);
+  background:radial-gradient(120% 100% at 0% 0%, rgba(105,201,182,.07), transparent 60%),var(--surface);
+  display:grid;gap:12px}
+.partner h3{font-family:var(--f-display);font-size:1.5rem;letter-spacing:-.02em}
+@media (max-width:940px){.demo{grid-template-columns:1fr}}
+@media (max-width:520px){.form__row{grid-template-columns:1fr}}
+
+/* ═══ 15 · FOOTER ═════════════════════════════════════════════════════════ */
+.footer{border-top:1px solid var(--line);padding-block:clamp(40px,5vw,64px) 34px}
+.footer__top{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));
+  gap:clamp(24px,3vw,44px);padding-bottom:34px}
+.footer__cat{font-family:var(--f-display);font-size:clamp(1.25rem,2.4vw,1.8rem);line-height:1.22;
+  letter-spacing:-.02em;max-width:26ch;margin-top:16px}
+.footer__cat i{font-style:italic;color:var(--lamp)}
+.footer__col h4{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:12px;font-weight:400}
+.footer__col li{padding-block:5px}
+.footer__col a{font-size:.9rem;color:var(--muted);transition:color var(--fast) var(--ease)}
+.footer__col a:hover{color:var(--text)}
+.footer__bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;flex-wrap:wrap;
+  justify-content:space-between;gap:12px 24px}
+@media (max-width:760px){.footer__top{grid-template-columns:1fr}}
+
+/* ═══ 16 · SCROLL REVEAL ══════════════════════════════════════════════════ */
+.rv{opacity:0;transform:translateY(16px);
+  transition:opacity var(--slow) var(--ease),transform var(--slow) var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:70ms}.rv-d2{transition-delay:140ms}.rv-d3{transition-delay:210ms}
+.rv-d4{transition-delay:280ms}.rv-d5{transition-delay:350ms}.rv-d6{transition-delay:420ms}
+
+/* ═══ 17 · REDUCED MOTION — full comprehension, zero motion ═══════════════ */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .amb__floor,.amb__presence{animation:none}
+  .n-node{opacity:1}
+  .n-spoke{stroke-dashoffset:0}
+  .flow__bar i{width:var(--w,40%)}
+  .caption__cursor{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ══════════════════════════ <Nav/> ══════════════════════════════════════ -->
+<header class="nav" id="nav" data-open="false">
+  <div class="wrap nav__in">
+    <a class="brand" href="#hero" aria-label="AnantaAGI — home">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2" fill="none" stroke="#E9C08D" stroke-width="1.4"/>
+        <circle cx="12" cy="12" r="9" fill="none" stroke="#69C9B6" stroke-width="1" stroke-dasharray="2 3.4"/>
+        <circle cx="12" cy="3" r="1.5" fill="#69C9B6"/>
+      </svg>
+      Ananta<em>AGI</em>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#runtime">Runtime</a>
+      <a href="#personas">Personas</a>
+      <a href="#embodiments">Embodiments</a>
+      <a href="#enterprise">Enterprise</a>
+      <a href="#company">Company</a>
+    </nav>
+
+    <div class="nav__cta">
+      <a class="btn btn--primary btn--sm" href="#demo" data-track="nav_demo">Request a demo</a>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="navSheet"
+              aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+
+  <div class="nav__sheet" id="navSheet">
+    <div class="wrap">
+      <ul>
+        <li><a href="#runtime">Runtime</a></li>
+        <li><a href="#personas">Personas</a></li>
+        <li><a href="#embodiments">Embodiments</a></li>
+        <li><a href="#enterprise">Enterprise</a></li>
+        <li><a href="#company">Company</a></li>
+      </ul>
+      <a class="btn btn--primary" href="#demo" data-track="nav_demo_mobile">Request a demo</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ══════════════════ §01 <Hero/> — intelligence becomes presence ════════ -->
+<section class="hero" id="hero" aria-labelledby="heroH">
+  <div class="amb" aria-hidden="true">
+    <div class="amb__lamp"></div>
+    <div class="amb__floor"></div>
+    <div class="amb__presence"></div>
+  </div>
+
+  <div class="wrap hero__in">
+    <div>
+      <p class="mono hero__eyebrow"><span class="dot"></span> Persona Runtime for Physical AI</p>
+
+      <h1 class="hero__h" id="heroH">Give AI a Persona.<br>Put it to work in the <i>physical world</i>.</h1>
+
+      <p class="hero__sub">AnantaAGI is the runtime that gives your AI a governed Persona &mdash;
+        one that <b>appears in your space</b>, holds a real conversation, <b>shows the right thing
+        while it speaks</b>, <b>takes approved actions</b> in the systems you already run, and
+        leaves a receipt for every one.</p>
+
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#demo" data-track="hero_primary_cta">
+          Request a demo <span class="arw" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="btn btn--ghost" href="#runtime" data-track="hero_secondary_cta">Explore the Runtime</a>
+      </div>
+
+      <ul class="hero__verbs" aria-label="What a Persona does">
+        <li class="verb"><b>It listens.</b><span>Speech</span></li>
+        <li class="verb"><b>It sees.</b><span>Presence</span></li>
+        <li class="verb"><b>It shows.</b><span>Screen</span></li>
+        <li class="verb"><b>It acts.</b><span>Systems</span></li>
+      </ul>
+    </div>
+
+    <div class="hero__media">
+      <figure class="slot" data-asset-slot="hero-film-01" style="--ar:16/9">
+        <figcaption class="slot__label">SLOT: hero-film-01 &middot; 16:9 &middot; cinematic loop, clean first frame</figcaption>
+      </figure>
+      <div class="hero__caption">
+        <p class="mono">One Persona &middot; configured once &middot; deployed everywhere</p>
+        <p class="mono">Ahmedabad &middot; Dubai</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ §02 <RuntimeNucleus/> — THE SIGNATURE ELEMENT ══════════════ -->
+<section class="sec" id="runtime" aria-labelledby="runtimeH">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="sec__num"><b>&sect;02</b> / The Runtime</p>
+      <div>
+        <h2 class="sec__title" id="runtimeH">One Runtime. Ten layers. Every Persona you deploy.</h2>
+        <p class="sec__lede">Hardware is an embodiment. The <b style="color:var(--text);font-weight:400">Ananta
+          Persona Runtime</b> is the product. Configure a Persona once &mdash; its identity, what it may
+          know, what it may show, what it may do &mdash; and deploy it to any surface without rebuilding it.</p>
+      </div>
+    </header>
+
+    <div class="nucleus">
+      <div class="nucleus__stage rv" id="nucleusStage">
+        <svg class="nucleus__svg" viewBox="0 0 640 640" role="img"
+             aria-label="Diagram: the Persona sits at the centre of ten runtime layers — Identity, Knowledge, Memory and Skills on the inner ring; Vision and Voice, Presentation, Actions, Policy, Receipts and Telemetry on the outer ring.">
+          <defs>
+            <radialGradient id="coreGlow">
+              <stop offset="0%" stop-color="rgba(233,192,141,.36)"/>
+              <stop offset="55%" stop-color="rgba(233,192,141,.09)"/>
+              <stop offset="100%" stop-color="rgba(233,192,141,0)"/>
+            </radialGradient>
+          </defs>
+
+          <circle class="n-ring" cx="320" cy="320" r="132"/>
+          <circle class="n-ring n-ring--dash" cx="320" cy="320" r="238"/>
+
+          <g id="spokeLayer"></g>
+
+          <g class="n-core">
+            <circle class="n-core__glow" cx="320" cy="320" r="118"/>
+            <circle cx="320" cy="320" r="62" fill="var(--surface-2)" stroke="rgba(233,192,141,.5)" stroke-width="1.2"/>
+            <text class="n-core__label" x="320" y="318">Persona</text>
+            <text class="n-core__sub" x="320" y="338">RUNTIME</text>
+          </g>
+
+          <g id="nodeLayer"></g>
+        </svg>
+      </div>
+
+      <div class="nucleus__side">
+        <div class="nucleus__panel rv rv-d1">
+          <p class="mono" id="layerKicker">Runtime layer &mdash; 01 / 10</p>
+          <h3 id="layerName">Identity</h3>
+          <p id="layerDesc" aria-live="polite">The Persona&rsquo;s name, role, voice, language set and boundaries &mdash; versioned, so every deployment runs a configuration you can point to.</p>
+        </div>
+
+        <div class="layer-list rv rv-d2" role="group" aria-label="Runtime layers">
+          <button class="layer-btn" type="button" aria-pressed="true" data-glyph="id"
+            data-desc="The Persona&rsquo;s name, role, voice, language set and boundaries &mdash; versioned, so every deployment runs a configuration you can point to.">Identity</button>
+          <button class="layer-btn" type="button" aria-pressed="false" data-glyph="book"
+            data-desc="The governed, sourced material the Persona is allowed to speak from, with every answer traceable to the document it came from.">Knowledge</button>
+          <button class="layer-btn" type="button" aria-pressed="false" data-glyph="mem"
+            data-desc="Conversation state within a session, plus opt-in longer-term context scoped per visitor and per site, under stated retention rules.">Memory</button>
+          <button class="layer-btn" type="button" aria-pressed="false" data-glyph="skill"
+            data-desc="Bounded procedures the Persona can run &mdash; qualify an enquiry, book a visit, verify comprehension &mdash; each with defined inputs and a defined outcome.">Skills</button>
+          <button class="layer-btn" type="button" aria-pressed="false" data-glyph="eye"
+            data-desc="Streaming speech in and out, plus presence sensing so the Persona knows when someone has walked up and when they have walked away.">Vision &amp; Voice</button>
+          <button class="layer-btn" type="button" aria-pressed="false" data-glyph="screen"
+            data-desc="Presentation intelligence: it chooses what to put on the screen while it is speaking, and recomposes that screen when the conversation turns.">Presentation</button>
+          <button class="layer-btn" type="button" aria-pressed="false" data-glyph="bolt"
+            data-desc="Typed calls into your systems &mdash; CRM, calendar, messaging, access control &mdash; from a fixed catalogue. No free-form writes, no surprise side effects.">Actions</button>
+          <button class="layer-btn" type="button" aria-pressed="false" data-glyph="shield"
+            data-desc="The rules that decide what this Persona may say, show and do &mdash; evaluated before every action, per role, per site, per hour of the day.">Policy</button>
+          <button class="layer-btn" type="button" aria-pressed="false" data-glyph="doc"
+            data-desc="Sakshi receipts: a signed, human-readable record of what was asked, what was shown, what was done and under whose authority.">Receipts</button>
+          <button class="layer-btn" type="button" aria-pressed="false" data-glyph="chart"
+            data-desc="Latency, containment, escalation and outcome measured per Persona, per embodiment and per site &mdash; so a deployment can be managed, not hoped over.">Telemetry</button>
+        </div>
+      </div>
+    </div>
+
+    <noscript>
+      <p class="lede" style="margin-top:24px">The ten runtime layers are listed above: Identity, Knowledge,
+        Memory, Skills, Vision &amp; Voice, Presentation, Actions, Policy, Receipts and Telemetry.
+        Select any layer to read what it does.</p>
+    </noscript>
+
+    <!-- <PersonaLoop/> -->
+    <div class="loop rv">
+      <div class="loop__head">
+        <p class="mono">The Persona Loop &mdash; what runs on every turn</p>
+        <p class="mono" style="color:var(--runtime)">Continuous &middot; sub-second</p>
+      </div>
+      <ol class="loop__track" id="loopTrack">
+        <li class="loop__step"><i>01</i><b>See / Hear</b><span>Someone walks up and speaks. Presence and speech arrive together.</span></li>
+        <li class="loop__step"><i>02</i><b>Understand</b><span>Intent, language and context are resolved &mdash; including who is likely asking.</span></li>
+        <li class="loop__step"><i>03</i><b>Reason</b><span>The Persona plans an answer against governed knowledge and its current policy.</span></li>
+        <li class="loop__step"><i>04</i><b>Ask / Show</b><span>It speaks, and composes the screen beside it to match the sentence.</span></li>
+        <li class="loop__step"><i>05</i><b>Act</b><span>An approved action fires into a real system &mdash; or is escalated to a human.</span></li>
+        <li class="loop__step"><i>06</i><b>Remember</b><span>Outcome, evidence and receipt are written. The next turn starts warmer.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ §03 <ShowWhileTalking/> — the experiential differentiator ═══ -->
+<section class="sec" id="show" aria-labelledby="showH">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="sec__num"><b>&sect;03</b> / Presentation Intelligence</p>
+      <div>
+        <h2 class="sec__title" id="showH">It shows while it speaks.</h2>
+        <p class="sec__lede">An assistant answers in text. A Persona answers with the room. Ask it something
+          and the screen beside it recomposes to the sentence it is saying &mdash; no menu, no tapping,
+          no &ldquo;let me pull that up&rdquo;.</p>
+      </div>
+    </header>
+
+    <div class="show rv rv-d1">
+      <!-- left: the persona speaking -->
+      <div class="persona-pane" id="personaPane">
+        <div class="persona-pane__top">
+          <div class="avatar" aria-hidden="true"></div>
+          <div>
+            <p class="persona-pane__name" id="paneName">Aira</p>
+            <p class="persona-pane__role" id="paneRole">AI Property Advisor &middot; Gallery</p>
+          </div>
+        </div>
+        <div class="caption" id="caption">
+          <p class="caption__line is-visitor">&ldquo;What about the kitchen?&rdquo;</p>
+          <p class="caption__line is-persona">It faces north-east, so you get direct light on the counter
+            until about ten. Here is the island at 2.4 metres &mdash; and this is what the light does at 7:10.</p>
+        </div>
+        <div class="persona-pane__wave" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+
+      <!-- right: the screen that recomposes -->
+      <div class="screen">
+        <div class="screen__bar">
+          <span id="screenLabel">Gallery display &middot; 4K &middot; adjacent to Persona</span>
+          <span class="latency"><span id="latency">312</span>&thinsp;ms speech&rarr;visual</span>
+        </div>
+        <div class="screen__body" id="screenBody">
+          <h3 class="scr-title">Kitchen &mdash; Unit B/1204</h3>
+          <div class="scr-plan">
+            <svg viewBox="0 0 400 175" aria-label="Kitchen plan sketch with north-east light direction">
+              <rect x="14" y="14" width="372" height="147" rx="6" fill="none" stroke="rgba(198,214,219,.26)"/>
+              <rect x="40" y="42" width="130" height="34" rx="3" fill="rgba(233,192,141,.16)" stroke="rgba(233,192,141,.45)"/>
+              <rect x="40" y="104" width="200" height="22" rx="3" fill="none" stroke="rgba(198,214,219,.3)"/>
+              <rect x="264" y="42" width="92" height="84" rx="3" fill="none" stroke="rgba(198,214,219,.3)"/>
+              <path d="M356 30 L392 8" stroke="rgba(233,192,141,.6)" stroke-width="1.4"/>
+              <path d="M340 30 L376 8" stroke="rgba(233,192,141,.4)" stroke-width="1.4"/>
+              <path d="M324 30 L360 8" stroke="rgba(233,192,141,.25)" stroke-width="1.4"/>
+              <text x="48" y="64" font-family="IBM Plex Mono, monospace" font-size="9" fill="#E9C08D" letter-spacing="1">ISLAND 2.4m</text>
+              <text x="272" y="60" font-family="IBM Plex Mono, monospace" font-size="9" fill="#93A4AA" letter-spacing="1">UTILITY</text>
+            </svg>
+          </div>
+          <div class="scr-rows">
+            <div class="scr-row"><b>Orientation</b><span>NORTH-EAST</span></div>
+            <div class="scr-row"><b>Direct light</b><span>06:40 &ndash; 10:05</span></div>
+            <div class="scr-row"><b>Chimney</b><span>DUCTED &middot; PROVISIONED</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ask-row rv rv-d2" role="group" aria-label="Try a visitor question">
+      <span class="mono" style="margin-right:6px">Try a visitor question</span>
+      <button class="ask" type="button" aria-pressed="true" data-scene="kitchen">&ldquo;What about the kitchen?&rdquo;</button>
+      <button class="ask" type="button" aria-pressed="false" data-scene="park">&ldquo;Anything facing the park?&rdquo;</button>
+      <button class="ask" type="button" aria-pressed="false" data-scene="cyber">&ldquo;Cybersecurity for utilities?&rdquo;</button>
+    </div>
+
+    <p class="mastery rv rv-d3"><span class="mono" style="color:var(--lamp);flex:none">Mastery bar</span>
+      Speech-to-visual response under 400&thinsp;ms &mdash; the room changes because you spoke.
+      Above that, people notice the machine. Below it, they just keep talking.</p>
+
+    <div class="pullquote rv">
+      <p class="sec__num"><b>Workshop</b> / Gallery visitor</p>
+      <div>
+        <blockquote>&ldquo;Everyone shows me the same video. Nobody shows <i>me</i> my kitchen in the morning.&rdquo;</blockquote>
+        <cite class="mono">Persona Experience Workshop &middot; v1.0</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ §04 <ConversationToAction/> — one real flow, end to end ═════ -->
+<section class="sec" id="action" aria-labelledby="actionH">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="sec__num"><b>&sect;04</b> / Actions &amp; Receipts</p>
+      <div>
+        <h2 class="sec__title" id="actionH">From half a name to a printed badge.</h2>
+        <p class="sec__lede">Conversation is the easy half. This is the other half &mdash; one Persona,
+          one visitor, one policy check, one system of record, one receipt. Timings below are the
+          designed target for the front-desk pilot, not a published benchmark.</p>
+        <p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <span class="badge badge--next">Sania &middot; Autonomous Front Desk &middot; Pilot</span>
+          <span class="mono">Enterprise lobby &middot; single site</span>
+        </p>
+      </div>
+    </header>
+
+    <ol class="flow rv rv-d1" id="flow">
+      <li class="flow__step">
+        <p class="flow__t">T + 0.0s</p>
+        <h3>Hears</h3>
+        <p>&ldquo;I&rsquo;m here to see Priya &mdash; something with an S?&rdquo;</p>
+        <span class="tag">Vision &amp; Voice</span>
+        <div class="flow__bar" style="--w:8%"><i></i></div>
+      </li>
+      <li class="flow__step">
+        <p class="flow__t">T + 1.2s</p>
+        <h3>Resolves</h3>
+        <p>Three directory candidates narrowed to one using floor, department and today&rsquo;s calendar.</p>
+        <span class="tag">Knowledge</span>
+        <div class="flow__bar" style="--w:18%"><i></i></div>
+      </li>
+      <li class="flow__step">
+        <p class="flow__t">T + 2.0s</p>
+        <h3>Checks policy</h3>
+        <p>Visitor may be announced. Badge permitted to Level 2. Photo capture requires consent.</p>
+        <span class="tag">Policy</span>
+        <div class="flow__bar" style="--w:30%"><i></i></div>
+      </li>
+      <li class="flow__step">
+        <p class="flow__t">T + 4.6s</p>
+        <h3>Notifies host</h3>
+        <p>Message to Priya Sharma on Teams with visitor name, purpose and one-tap approve.</p>
+        <span class="tag">Actions</span>
+        <div class="flow__bar" style="--w:52%"><i></i></div>
+      </li>
+      <li class="flow__step">
+        <p class="flow__t">T + 8.7s</p>
+        <h3>Host approves</h3>
+        <p>One tap. If no reply in 60 seconds it hands over to the reception desk, mid-sentence, politely.</p>
+        <span class="tag">Handoff</span>
+        <div class="flow__bar" style="--w:82%"><i></i></div>
+      </li>
+      <li class="flow__step">
+        <p class="flow__t">T + 9.1s</p>
+        <h3>Badge &amp; receipt</h3>
+        <p>Badge prints. A signed receipt is written before the visitor has picked it up.</p>
+        <span class="tag">Receipts</span>
+        <div class="flow__bar" style="--w:100%"><i></i></div>
+      </li>
+    </ol>
+
+    <div class="receipt rv rv-d2">
+      <div class="receipt__top">
+        <p class="mono" style="color:var(--runtime)">Sakshi receipt &middot; the artifact every action leaves behind</p>
+        <span class="badge badge--now">Signed &middot; immutable</span>
+      </div>
+      <dl class="receipt__grid">
+        <div class="receipt__cell"><dt>Receipt ID</dt><dd>SKS-2026-08-20-000418</dd></div>
+        <div class="receipt__cell"><dt>Persona / version</dt><dd>sania@frontdesk v3.2.1</dd></div>
+        <div class="receipt__cell"><dt>Site</dt><dd>AHM-HQ / Lobby-01</dd></div>
+        <div class="receipt__cell"><dt>Request</dt><dd>visitor.announce</dd></div>
+        <div class="receipt__cell"><dt>Policy evaluated</dt><dd class="ok">visitor-announce-L2 &middot; PASS</dd></div>
+        <div class="receipt__cell"><dt>Action taken</dt><dd>teams.notify &rarr; badge.print</dd></div>
+        <div class="receipt__cell"><dt>Authority</dt><dd>host approval &middot; p.sharma</dd></div>
+        <div class="receipt__cell"><dt>Evidence</dt><dd>sha256:9f41&hellip;c7b2</dd></div>
+        <div class="receipt__cell"><dt>Elapsed</dt><dd class="ok">9.1s &middot; contained</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ §05 <PersonaGrid/> — featured Personas ═════════════ -->
+<section class="sec" id="personas" aria-labelledby="personasH">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="sec__num"><b>&sect;05</b> / Personas</p>
+      <div>
+        <h2 class="sec__title" id="personasH">The Runtime ships as Personas, not features.</h2>
+        <p class="sec__lede">Each one is a role a business already has, done by an AI that can appear,
+          converse, show and act. Status is stated on every card: <b style="color:var(--runtime);font-weight:400">available
+          now</b>, <b style="color:var(--lamp);font-weight:400">in pilot</b>, or on the roadmap. We do not
+          imply a Persona is deployed before it is.</p>
+      </div>
+    </header>
+
+    <div class="persona-grid">
+
+      <!-- Aira -->
+      <article class="pcard rv" data-persona="aira">
+        <div class="pcard__media">
+          <span class="badge badge--now pcard__badge">Now</span>
+          <figure class="slot slot--portrait" data-asset-slot="persona-aira-portrait">
+            <figcaption class="slot__label">SLOT: persona-aira-portrait &middot; 3:4</figcaption>
+          </figure>
+        </div>
+        <div class="pcard__body">
+          <p class="pcard__role">AI Property Advisor</p>
+          <h3 class="pcard__name">Aira</h3>
+          <p class="pcard__problem">A gallery walk-in &mdash; or an NRI awake at midnight in another
+            timezone &mdash; explores, feels and shortlists the right home in one conversation, and
+            leaves with a site visit already booked.</p>
+          <p class="pcard__hook">&ldquo;She shows while she speaks.&rdquo;</p>
+          <div class="pcard__more"><div>
+            <dl class="pcard__dl">
+              <div><dt>The click moment</dt><dd>She answers &ldquo;what about the kitchen?&rdquo; by putting
+                <em>that</em> kitchen, in morning light, on the wall beside her &mdash; while still talking.</dd></div>
+              <div><dt>Acts on</dt><dd>Books a site visit in the sales calendar, writes a qualified enquiry
+                into CRM, sends the shortlist to WhatsApp before the visitor reaches the lift.</dd></div>
+              <div><dt>Runs on</dt><dd>Gallery spatial display &middot; kiosk &middot; mobile &middot; WhatsApp follow-up</dd></div>
+              <div><dt>Status</dt><dd>Available now. Deployed in developer sales galleries.</dd></div>
+            </dl>
+          </div></div>
+          <button class="pcard__toggle" type="button" aria-expanded="false">
+            Explore <span class="chev" aria-hidden="true">&darr;</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Dev -->
+      <article class="pcard rv rv-d1" data-persona="dev">
+        <div class="pcard__media">
+          <span class="badge badge--now pcard__badge">Now</span>
+          <figure class="slot slot--portrait" data-asset-slot="persona-dev-portrait">
+            <figcaption class="slot__label">SLOT: persona-dev-portrait &middot; 3:4</figcaption>
+          </figure>
+        </div>
+        <div class="pcard__body">
+          <p class="pcard__role">AI Event Representative</p>
+          <h3 class="pcard__name">Dev</h3>
+          <p class="pcard__problem">Every visitor to the booth gets the expert conversation your best
+            pre-sales engineer would have given them &mdash; and a concrete next step &mdash; in under
+            four minutes, at the eleventh hour of day three.</p>
+          <p class="pcard__hook">&ldquo;The booth becomes your question.&rdquo;</p>
+          <div class="pcard__more"><div>
+            <dl class="pcard__dl">
+              <div><dt>The click moment</dt><dd>A utilities CISO says &ldquo;cybersecurity for utilities&rdquo;
+                and the whole stand &mdash; screen, story, next step &mdash; reorganises around that sentence.</dd></div>
+              <div><dt>Acts on</dt><dd>Captures and scores the lead, books the follow-up meeting, and posts
+                qualified pipeline to a live leaderboard your team can watch from the stand.</dd></div>
+              <div><dt>Runs on</dt><dd>Booth spatial display &middot; large-format display &middot; laptop for remote demos</dd></div>
+              <div><dt>Status</dt><dd>Available now. In use at exhibition stands.</dd></div>
+            </dl>
+          </div></div>
+          <button class="pcard__toggle" type="button" aria-expanded="false">
+            Explore <span class="chev" aria-hidden="true">&darr;</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Sania -->
+      <article class="pcard rv rv-d2" data-persona="sania">
+        <div class="pcard__media">
+          <span class="badge badge--next pcard__badge">Next</span>
+          <figure class="slot slot--portrait" data-asset-slot="persona-sania-portrait">
+            <figcaption class="slot__label">SLOT: persona-sania-portrait &middot; 3:4</figcaption>
+          </figure>
+        </div>
+        <div class="pcard__body">
+          <p class="pcard__role">Autonomous Front Desk</p>
+          <h3 class="pcard__name">Sania</h3>
+          <p class="pcard__problem">A visitor arrives with half a name and no appointment. Nobody is
+            kept standing, nobody is buzzed twice, and the lobby still knows exactly who came in.</p>
+          <p class="pcard__hook">&ldquo;Half a name is enough.&rdquo;</p>
+          <div class="pcard__more"><div>
+            <dl class="pcard__dl">
+              <div><dt>The click moment</dt><dd>She resolves the host from a fragment, asks before she
+                announces, and hands over to a human the moment the situation stops being routine.</dd></div>
+              <div><dt>Acts on</dt><dd>Directory lookup, host notification on Teams or WhatsApp, visitor
+                registration, badge print, and a receipt for the security log &mdash; see &sect;04.</dd></div>
+              <div><dt>Runs on</dt><dd>Lobby kiosk &middot; spatial display &middot; reception tablet</dd></div>
+              <div><dt>Status</dt><dd>In pilot. Not generally available.</dd></div>
+            </dl>
+          </div></div>
+          <button class="pcard__toggle" type="button" aria-expanded="false">
+            Explore <span class="chev" aria-hidden="true">&darr;</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Raksha -->
+      <article class="pcard rv" data-persona="raksha">
+        <div class="pcard__media">
+          <span class="badge badge--next pcard__badge">Next</span>
+          <figure class="slot slot--portrait" data-asset-slot="persona-raksha-portrait">
+            <figcaption class="slot__label">SLOT: persona-raksha-portrait &middot; 3:4</figcaption>
+          </figure>
+        </div>
+        <div class="pcard__body">
+          <p class="pcard__role">AI Safety &amp; Contractor Officer</p>
+          <h3 class="pcard__name">Raksha</h3>
+          <p class="pcard__problem">A contractor crew arrives at the gate at 6 a.m. speaking four
+            languages between them. The induction has to be understood &mdash; not signed.</p>
+          <p class="pcard__hook">&ldquo;Teach-back at the gate.&rdquo;</p>
+          <div class="pcard__more"><div>
+            <dl class="pcard__dl">
+              <div><dt>The click moment</dt><dd>She asks the worker to explain the hazard back to her,
+                in his own language, and only opens the gate when he can.</dd></div>
+              <div><dt>Acts on</dt><dd>Verifies comprehension, records the teach-back as receipted
+                evidence for the HSE head, grants or withholds site access, flags repeat gaps by crew.</dd></div>
+              <div><dt>Runs on</dt><dd>Gate kiosk &middot; weather-rated display &middot; supervisor mobile</dd></div>
+              <div><dt>Status</dt><dd>In pilot. Not generally available.</dd></div>
+            </dl>
+          </div></div>
+          <button class="pcard__toggle" type="button" aria-expanded="false">
+            Explore <span class="chev" aria-hidden="true">&darr;</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Sahaya -->
+      <article class="pcard rv rv-d1" data-persona="sahaya">
+        <div class="pcard__media">
+          <span class="badge badge--next pcard__badge">Next</span>
+          <figure class="slot slot--portrait" data-asset-slot="persona-sahaya-portrait">
+            <figcaption class="slot__label">SLOT: persona-sahaya-portrait &middot; 3:4</figcaption>
+          </figure>
+        </div>
+        <div class="pcard__body">
+          <p class="pcard__role">AI Workforce Officer</p>
+          <h3 class="pcard__name">Sahaya</h3>
+          <p class="pcard__problem">A shop-floor employee has been staring at a deduction on a payslip
+            for three days and will not raise a ticket about it.</p>
+          <p class="pcard__hook">&ldquo;Your payslip, explained like a friend would.&rdquo;</p>
+          <div class="pcard__more"><div>
+            <dl class="pcard__dl">
+              <div><dt>The click moment</dt><dd>She explains the deduction in the employee&rsquo;s own
+                language, on a screen at the plant entrance, without making him ask a manager.</dd></div>
+              <div><dt>Acts on</dt><dd>Reads payroll and leave balances under strict scope, files the
+                correction request, books the HR callback, and never shows one employee another&rsquo;s data.</dd></div>
+              <div><dt>Runs on</dt><dd>Plant kiosk &middot; canteen display &middot; WhatsApp</dd></div>
+              <div><dt>Status</dt><dd>In pilot. Not generally available.</dd></div>
+            </dl>
+          </div></div>
+          <button class="pcard__toggle" type="button" aria-expanded="false">
+            Explore <span class="chev" aria-hidden="true">&darr;</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Citizen Service Officer -->
+      <article class="pcard rv rv-d2" data-persona="citizen">
+        <div class="pcard__media">
+          <span class="badge badge--strategic pcard__badge">Strategic</span>
+          <figure class="slot slot--portrait" data-asset-slot="persona-citizen-portrait">
+            <figcaption class="slot__label">SLOT: persona-citizen-portrait &middot; 3:4</figcaption>
+          </figure>
+        </div>
+        <div class="pcard__body">
+          <p class="pcard__role">Public Service</p>
+          <h3 class="pcard__name">AI Citizen Service Officer</h3>
+          <p class="pcard__problem">A citizen describes a problem in one plain sentence and is walked
+            through the correct journey &mdash; instead of a directory of departments.</p>
+          <p class="pcard__hook">&ldquo;One sentence in, one journey out.&rdquo;</p>
+          <div class="pcard__more"><div>
+            <dl class="pcard__dl">
+              <div><dt>The click moment</dt><dd>&ldquo;My water bill doubled&rdquo; becomes a specific,
+                sequenced journey with the forms already identified.</dd></div>
+              <div><dt>Acts on</dt><dd>Government rails and service catalogues under sovereign deployment
+                and local language obligations. Scope defined per authority.</dd></div>
+              <div><dt>Runs on</dt><dd>Service-centre kiosk &middot; spatial display &middot; mobile</dd></div>
+              <div><dt>Status</dt><dd>Strategic. In design and tender discussion &mdash; not deployed.</dd></div>
+            </dl>
+          </div></div>
+          <button class="pcard__toggle" type="button" aria-expanded="false">
+            Explore <span class="chev" aria-hidden="true">&darr;</span>
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <div class="strategic rv">
+      <p class="mono">Strategic / Roadmap &mdash; in design, not deployed</p>
+      <ul class="strategic__row">
+        <li class="scard"><b>Claims Officer</b><span>Insurance intake explained at the moment of loss.</span></li>
+        <li class="scard"><b>Patient Navigator</b><span>Hospital wayfinding, prep and discharge, in the patient&rsquo;s language.</span></li>
+        <li class="scard"><b>Airport Recovery</b><span>Disruption handled at the gate rather than in a queue.</span></li>
+        <li class="scard"><b>AI Tutor</b><span>Teach-back learning, verified rather than assumed.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ §06 <Embodiments/> ═════════════════════════════════ -->
+<section class="sec" id="embodiments" aria-labelledby="embH">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="sec__num"><b>&sect;06</b> / Embodiments</p>
+      <div>
+        <h2 class="sec__title" id="embH">One Persona. Many places to stand.</h2>
+        <p class="sec__lede">The device is not the product. The same Aira &mdash; same identity, same
+          policy, same memory, same receipts &mdash; appears in a gallery, on a kiosk, in a video call
+          or in a WhatsApp thread. Configure once, deploy everywhere.</p>
+      </div>
+    </header>
+
+    <div class="emb">
+      <div>
+        <div class="emb__tabs" role="tablist" aria-label="Embodiments">
+          <button class="emb__tab" role="tab" aria-selected="true"  data-emb="holobox">Spatial display</button>
+          <button class="emb__tab" role="tab" aria-selected="false" data-emb="kiosk">Kiosk</button>
+          <button class="emb__tab" role="tab" aria-selected="false" data-emb="display">Display</button>
+          <button class="emb__tab" role="tab" aria-selected="false" data-emb="laptop">Laptop / meeting</button>
+          <button class="emb__tab" role="tab" aria-selected="false" data-emb="mobile">Mobile</button>
+          <button class="emb__tab" role="tab" aria-selected="false" data-emb="whatsapp">WhatsApp</button>
+          <button class="emb__tab emb__tab--future" role="tab" aria-selected="false" data-emb="future">Robotics &middot; partner</button>
+        </div>
+
+        <div class="emb__desc">
+          <h3 id="embName">Spatial display &mdash; Holobox</h3>
+          <p class="lede" id="embCopy">Life-size presence in a gallery, lobby or stand. The Persona is
+            met at eye level, and the screen beside it carries the answer while it speaks.</p>
+          <dl class="emb__const" id="embConst">
+            <div><dt>What changes</dt><dd>Presence, scale, screen real estate</dd></div>
+            <div><dt>What never changes</dt><dd>Identity, policy, memory, receipts</dd></div>
+            <div><dt>Status</dt><dd>Available now</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="emb__stage rv rv-d1">
+        <div class="emb__device" id="embDevice"></div>
+      </div>
+    </div>
+
+    <figure class="slot rv rv-d2" data-asset-slot="embodiment-holobox-cgi" style="--ar:21/8;margin-top:clamp(18px,2.4vw,26px)">
+      <figcaption class="slot__label">SLOT: embodiment-holobox-cgi &middot; 21:8 &middot; device family line-up, matched lighting, no faces</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ══════════════════ §07 <EnterpriseControl/> ═══════════════════════════ -->
+<section class="sec" id="enterprise" aria-labelledby="entH">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="sec__num"><b>&sect;07</b> / Enterprise control</p>
+      <div>
+        <h2 class="sec__title" id="entH">Every action under policy. Every handoff graceful. Every outcome observable.</h2>
+        <p class="sec__lede">An AI that can act in the physical world has to be governable in the ordinary,
+          boring, auditable sense. That is a runtime concern, not a prompt.</p>
+      </div>
+    </header>
+
+    <div class="ent-grid">
+      <article class="card ent rv">
+        <svg class="ent__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18.5" cy="15.5" r="3"/><path d="M20.8 17.8L23 20"/></svg>
+        <h3>Policy engine</h3>
+        <p>Rules are declared per Persona, per role and per site, and evaluated before every action &mdash;
+          not written into a prompt and hoped for. What the Persona may say, show and do is a configuration
+          your compliance team can read.</p>
+        <ul><li class="now">Available now</li></ul>
+      </article>
+
+      <article class="card ent rv rv-d1">
+        <svg class="ent__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h5l2-4 3 8 2-4h6"/><circle cx="12" cy="12" r="9.2" stroke-dasharray="3 4"/></svg>
+        <h3>Human approval &amp; graceful handoff</h3>
+        <p>Some actions need a person. The Persona pauses, asks the named approver, and waits. If nobody
+          answers, or the conversation leaves its competence, it hands over mid-sentence &mdash; with
+          context &mdash; instead of failing in front of a visitor.</p>
+        <ul><li class="now">Available now</li></ul>
+      </article>
+
+      <article class="card ent rv rv-d2">
+        <svg class="ent__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9.5 13.5l2 2 4-4"/></svg>
+        <h3>Audit &amp; Sakshi receipts</h3>
+        <p>Every turn that changed something leaves a signed, human-readable record: what was asked,
+          what was shown, what was done and under whose authority. Sakshi means witness. That is the job.</p>
+        <ul><li class="now">Available now</li></ul>
+      </article>
+
+      <article class="card ent rv">
+        <svg class="ent__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M6 20V11M11 20V5M16 20v-6M21 20v-9"/></svg>
+        <h3>Observability &amp; telemetry</h3>
+        <p>Latency, containment rate, escalation rate and outcome per Persona, per embodiment, per site.
+          You should be able to tell whether a deployment is working without walking into the lobby.</p>
+        <ul><li class="now">Available now</li></ul>
+      </article>
+
+      <article class="card ent rv rv-d1">
+        <svg class="ent__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>
+        <h3>Deployment profiles</h3>
+        <p>Run the Runtime where your data is allowed to live. Regulated and sovereign deployments are
+          scoped per engagement &mdash; we will tell you plainly which profile a given Persona supports today.</p>
+        <ul><li class="now">Cloud</li><li class="now">Private cloud</li><li class="pilot">Edge &middot; pilot</li><li>Sovereign / on-prem &middot; roadmap</li></ul>
+      </article>
+
+      <article class="card ent rv rv-d2">
+        <svg class="ent__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.5-7 9-4.1-1.5-7-4.8-7-9V6z"/><path d="M12 11v3"/><path d="M12 8.5h.01"/></svg>
+        <h3>Security posture</h3>
+        <p>Scoped service accounts, typed action catalogues instead of free-form system access, data
+          minimisation by default, consent captured before capture, and retention you set rather than
+          inherit. Certification status is shared under NDA &mdash; we do not display badges we have not earned.</p>
+        <ul><li class="pilot">Detail on request</li></ul>
+      </article>
+    </div>
+
+    <figure class="slot rv" data-asset-slot="runtime-studio-screen" style="--ar:16/7;margin-top:clamp(20px,2.6vw,30px)">
+      <figcaption class="slot__label">SLOT: runtime-studio-screen &middot; 16:7 &middot; Ananta Studio UI capture — policy editor + receipt log</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ══════════════════ §08 <Integrations/> ════════════════════════════════ -->
+<section class="sec" id="integrations" aria-labelledby="intH">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="sec__num"><b>&sect;08</b> / Integrations</p>
+      <div>
+        <h2 class="sec__title" id="intH">The Runtime rides the systems you already own.</h2>
+        <p class="sec__lede">A Persona is only useful if it can reach the record. Connectors are typed,
+          scoped and catalogued by category &mdash; specific systems are confirmed during scoping.</p>
+      </div>
+    </header>
+
+    <div class="int-grid rv rv-d1">
+      <div class="int"><i>01</i><b>CRM</b><span>Enquiries, qualification, ownership and follow-up written where sales already works.</span></div>
+      <div class="int"><i>02</i><b>Calendars</b><span>Site visits, demos and callbacks booked into real availability.</span></div>
+      <div class="int"><i>03</i><b>Messaging &amp; WhatsApp</b><span>Host notifications, approvals and the follow-up thread after the visitor leaves.</span></div>
+      <div class="int"><i>04</i><b>HRMS &amp; payroll</b><span>Scoped, employee-level reads for workforce Personas. Never cross-employee.</span></div>
+      <div class="int"><i>05</i><b>VMS &amp; access control</b><span>Visitor registration, badge issue, gate and turnstile grants.</span></div>
+      <div class="int"><i>06</i><b>Payments</b><span>Token, deposit and fee flows handed to your existing rails, not re-implemented.</span></div>
+      <div class="int"><i>07</i><b>LMS &amp; SIS</b><span>Induction records, comprehension evidence and learner progress.</span></div>
+      <div class="int"><i>08</i><b>Government rails</b><span>Service catalogues and identity rails, per authority, under sovereign terms.</span></div>
+      <div class="int"><i>09</i><b>APIs &amp; SDK</b><span>Your own systems, wrapped as typed actions with their own policy and receipts.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ §09 <Proof/> ═══════════════════════════════════════ -->
+<section class="sec" id="company" aria-labelledby="proofH">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="sec__num"><b>&sect;09</b> / Proof</p>
+      <div>
+        <h2 class="sec__title" id="proofH">What is proven, what we are building, what is still to prove.</h2>
+        <p class="sec__lede">We would rather be believed later than doubted early. Three honest columns
+          &mdash; no invented logos, no borrowed testimonials, no metrics we cannot show you the source of.</p>
+      </div>
+    </header>
+
+    <div class="proof">
+      <section class="proof__col proof__col--proven rv" aria-labelledby="pvH">
+        <h3 id="pvH">Proven</h3>
+        <ul>
+          <li><b>Emirates Red Crescent</b><span>Large-scale programme delivery &mdash; delivered by the founding team.</span></li>
+          <li><b>DCT Abu Dhabi</b><span>Public-sector digital delivery &mdash; delivered by the founding team.</span></li>
+          <li><b>NWC Saudi Arabia</b><span>National utility programme &mdash; delivered by the founding team.</span></li>
+          <li><b>Anthropic Claude Partner Network</b><span>Member. Model partnership for the Runtime&rsquo;s reasoning layer.</span></li>
+          <li><b>Aira &amp; Dev in production</b><span>Gallery and event Personas running with live visitors.</span></li>
+        </ul>
+        <p class="proof__note">&ldquo;Delivered by the founding team&rdquo; means exactly that: prior enterprise
+          delivery by the people who founded AnantaAGI &mdash; not customers of AnantaAGI.</p>
+      </section>
+
+      <section class="proof__col proof__col--building rv rv-d1" aria-labelledby="bdH">
+        <h3 id="bdH">Building</h3>
+        <ul>
+          <li><b>GITEX Global &middot; Dec 2026</b><span>Dev on stand, live, as the working proof of the Runtime.</span></li>
+          <li><b>Bahrain government tender</b><span>Submitted with a listed local partner. Outcome pending.</span></li>
+          <li><b>BSE-listed channel term sheet</b><span>Distribution partnership at term-sheet stage.</span></li>
+          <li><b>Sania, Raksha, Sahaya</b><span>Front desk, safety and workforce Personas in pilot.</span></li>
+          <li><b>Persona Packs</b><span>Vertical packs that compound with every deployment.</span></li>
+        </ul>
+      </section>
+
+      <section class="proof__col proof__col--prove rv rv-d2" aria-labelledby="tpH">
+        <h3 id="tpH">To prove</h3>
+        <ul>
+          <li><b>Containment at multi-site scale</b><span>Consistent outcomes across dozens of sites, not one flagship lobby.</span></li>
+          <li><b>Sovereign / on-prem profile</b><span>Full runtime inside a customer&rsquo;s own boundary.</span></li>
+          <li><b>Third-party Pack authoring</b><span>Partners building Personas on the Runtime without us in the room.</span></li>
+          <li><b>Unassisted 90-day retention</b><span>Deployments that stay valuable after the launch team leaves.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="moat rv">
+      <blockquote>Models commoditise. <i>Persona Packs compound.</i></blockquote>
+      <div>
+        <p class="lede">Labs will keep shipping stronger models, and we will use them. What a lab cannot ship
+          is what a hundred gallery conversations taught a property Pack about the question people actually
+          ask third. That accumulates on our side of the line &mdash; per vertical, per deployment, per
+          Persona &mdash; and it is the part that is ours.</p>
+        <figure class="slot" data-asset-slot="proof-deployment-photo" style="--ar:16/9;margin-top:20px">
+          <figcaption class="slot__label">SLOT: proof-deployment-photo &middot; 16:9 &middot; real deployment, real room, no stock</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ §10 <DemandCapture/> ═══════════════════════════════ -->
+<section class="sec" id="demo" aria-labelledby="demoH">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="sec__num"><b>&sect;10</b> / Request a demo</p>
+      <div>
+        <h2 class="sec__title" id="demoH">See a Persona in your room.</h2>
+        <p class="sec__lede">Tell us the room and the job. We will bring the Persona that fits it &mdash;
+          and be straight with you about what is live today and what is still in pilot.</p>
+      </div>
+    </header>
+
+    <div class="demo">
+      <div class="demo__aside rv">
+        <ul class="demo__list">
+          <li><b>30 minutes, live</b><span>A working Persona, your questions, not a slide deck.</span></li>
+          <li><b>We bring the embodiment</b><span>Spatial display where it fits the room; screen or laptop where it does not.</span></li>
+          <li><b>Honest status on every claim</b><span>Available now, in pilot, or roadmap &mdash; said out loud.</span></li>
+          <li><b>India &amp; GCC</b><span>Ahmedabad and Dubai teams. Other regions on request.</span></li>
+        </ul>
+
+        <div class="partner">
+          <p class="mono" style="color:var(--runtime)">Secondary track</p>
+          <h3>Partner &amp; build with AnantaAGI</h3>
+          <p style="color:var(--muted);font-size:.92rem">System integrators, channel partners and vertical
+            specialists: build Persona Packs on the Runtime, or take an existing Pack to your market.</p>
+          <a class="btn btn--ghost btn--sm" href="mailto:partners@anantaagi.com" data-track="partner_cta"
+             style="justify-self:start">Talk to us about partnering <span class="arw" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+
+      <form class="form rv rv-d1" id="demoForm" novalidate>
+        <div class="form__row">
+          <div class="field">
+            <label for="f-name">Name <span class="req">*</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <p class="err" data-err-for="f-name"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Work email <span class="req">*</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+            <p class="err" data-err-for="f-email"></p>
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="f-company">Company <span class="req">*</span></label>
+            <input id="f-company" name="company" type="text" autocomplete="organization" required>
+            <p class="err" data-err-for="f-company"></p>
+          </div>
+          <div class="field">
+            <label for="f-role">Role</label>
+            <input id="f-role" name="role" type="text" autocomplete="organization-title">
+            <p class="err" data-err-for="f-role"></p>
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="f-usecase">Persona of interest <span class="req">*</span></label>
+            <select id="f-usecase" name="usecase" required>
+              <option value="">Select one</option>
+              <option value="aira">Aira — AI Property Advisor</option>
+              <option value="dev">Dev — AI Event Representative</option>
+              <option value="sania">Sania — Autonomous Front Desk</option>
+              <option value="raksha">Raksha — AI Safety &amp; Contractor Officer</option>
+              <option value="sahaya">Sahaya — AI Workforce Officer</option>
+              <option value="citizen">AI Citizen Service Officer</option>
+              <option value="other">Something else / not sure yet</option>
+            </select>
+            <p class="err" data-err-for="f-usecase"></p>
+          </div>
+          <div class="field">
+            <label for="f-region">Region <span class="req">*</span></label>
+            <select id="f-region" name="region" required>
+              <option value="">Select one</option>
+              <option value="india">India</option>
+              <option value="gcc">GCC</option>
+              <option value="other">Other</option>
+            </select>
+            <p class="err" data-err-for="f-region"></p>
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="f-deployment">Deployment interest</label>
+            <select id="f-deployment" name="deployment">
+              <option value="">Select one</option>
+              <option value="gallery">Sales gallery / showroom</option>
+              <option value="event">Event or exhibition stand</option>
+              <option value="frontdesk">Front desk / lobby</option>
+              <option value="other">Other</option>
+            </select>
+            <p class="err" data-err-for="f-deployment"></p>
+          </div>
+          <div class="field">
+            <label for="f-timeline">Timeline</label>
+            <select id="f-timeline" name="timeline">
+              <option value="">Select one</option>
+              <option value="now">Now — active project</option>
+              <option value="q">This quarter</option>
+              <option value="6m">Within 6 months</option>
+              <option value="explore">Exploring</option>
+            </select>
+            <p class="err" data-err-for="f-timeline"></p>
+          </div>
+        </div>
+
+        <div class="form__foot">
+          <button class="btn btn--primary" type="submit">Request a demo <span class="arw" aria-hidden="true">&rarr;</span></button>
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+        </div>
+        <p class="mono" style="letter-spacing:.06em;text-transform:none;line-height:1.6">
+          We reply from a named human, usually within one working day.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════════ <SiteFooter/> ══════════════════════════════════════ -->
+<footer class="footer" id="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a class="brand" href="#hero" aria-label="AnantaAGI — home">
+          <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="#E9C08D" stroke-width="1.4"/>
+            <circle cx="12" cy="12" r="9" fill="none" stroke="#69C9B6" stroke-width="1" stroke-dasharray="2 3.4"/>
+            <circle cx="12" cy="3" r="1.5" fill="#69C9B6"/>
+          </svg>
+          Ananta<em>AGI</em>
+        </a>
+        <p class="footer__cat">AI should not remain trapped behind interfaces.
+          <i>Give it a Persona and a place to perform.</i></p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#runtime">Persona Runtime</a></li>
+          <li><a href="#show">Presentation intelligence</a></li>
+          <li><a href="#personas">Personas</a></li>
+          <li><a href="#embodiments">Embodiments</a></li>
+          <li><a href="#enterprise">Enterprise control</a></li>
+          <li><a href="#integrations">Integrations</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#company">Proof</a></li>
+          <li><a href="#demo">Request a demo</a></li>
+          <li><a href="mailto:partners@anantaagi.com">Partner with us</a></li>
+          <li><a href="mailto:hello@anantaagi.com">hello@anantaagi.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="mono">&copy; 2026 AnantaAGI Private Limited &middot; Ahmedabad &middot; Dubai</p>
+      <p class="mono">Persona Runtime for Physical AI</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ═════════════════════════════════════════════════════════════════════════
+   AnantaAGI — site behaviour. No dependencies. Everything below is designed
+   to lift cleanly into React: each IIFE-free block maps to one component's
+   effect. Nothing here is required for the page to be readable.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── analytics stub ─────────────────────────────────────────────────────── */
+// TODO: wire analytics — replace the console call with the real provider.
+function track(eventName, payload){
+  console.log('[track]', eventName, payload || {});
+}
+
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $  = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-track]');
+  if (el) track(el.dataset.track, { href: el.getAttribute('href') || null });
+});
+
+/* ── <Nav/> ─────────────────────────────────────────────────────────────── */
+(function nav(){
+  const bar = $('#nav'), burger = $('.nav__burger');
+  const onScroll = () => bar.classList.toggle('is-stuck', window.scrollY > 24);
+  onScroll();
+  addEventListener('scroll', onScroll, { passive:true });
+
+  burger.addEventListener('click', () => {
+    const open = bar.dataset.open !== 'true';
+    bar.dataset.open = String(open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  $$('#navSheet a').forEach(a => a.addEventListener('click', () => {
+    bar.dataset.open = 'false';
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  /* scroll-spy + section visibility milestones */
+  const links = $$('.nav__links a');
+  const map = {}; links.forEach(a => map[a.getAttribute('href').slice(1)] = a);
+  const seen = new Set();
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const id = en.target.id;
+      if (!seen.has(id)) { seen.add(id); track('section_view', { section:id }); }
+      links.forEach(a => a.removeAttribute('aria-current'));
+      if (map[id]) map[id].setAttribute('aria-current','true');
+    });
+  }, { rootMargin:'-45% 0px -50% 0px' });
+  $$('main section[id], footer[id]').forEach(s => spy.observe(s));
+})();
+
+/* ── scroll reveal (§ all) ──────────────────────────────────────────────── */
+(function reveal(){
+  const items = $$('.rv');
+  if (REDUCED || !('IntersectionObserver' in window)) {
+    items.forEach(i => i.classList.add('in'));
+    $('#nucleusStage')?.classList.add('is-drawn');
+    $('#flow')?.classList.add('is-drawn');
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('in');
+      if (en.target.id === 'nucleusStage' || en.target.id === 'flow') en.target.classList.add('is-drawn');
+      io.unobserve(en.target);
+    });
+  }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+  items.forEach(i => io.observe(i));
+})();
+
+/* ── §02 <RuntimeNucleus/> — built from the .layer-btn list (single source) ─ */
+(function nucleus(){
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const nodeLayer = $('#nodeLayer'), spokeLayer = $('#spokeLayer');
+  if (!nodeLayer) return;
+  const btns = $$('.layer-btn');
+  const CX = 320, CY = 320;
+
+  const GLYPHS = {
+    id:     ['M0 -4.6a3.1 3.1 0 100 6.2 3.1 3.1 0 100-6.2', 'M-5.4 6.6c1-2.4 3-3.6 5.4-3.6s4.4 1.2 5.4 3.6'],
+    book:   ['M-5.6 -6h7.2a3 3 0 013 3v9H-2.6a3 3 0 00-3 3z', 'M-2.6 -2.4h5.4', 'M-2.6 1h5.4'],
+    mem:    ['M-5.6 -3.4h11.2v6.8H-5.6z', 'M-2.4 -6v2.6M0 -6v2.6M2.4 -6v2.6', 'M-2.4 3.4V6M0 3.4V6M2.4 3.4V6'],
+    skill:  ['M-6 0h4l2 -4 3.4 8 2 -4h2.6'],
+    eye:    ['M-6.6 0S-4 -4.6 0 -4.6 6.6 0 6.6 0 4 4.6 0 4.6-6.6 0-6.6 0z', 'M0 -1.9a1.9 1.9 0 100 3.8 1.9 1.9 0 100-3.8'],
+    screen: ['M-6.4 -5h12.8v8.4H-6.4z', 'M-2.6 6.4h5.2', 'M0 3.4v3'],
+    bolt:   ['M1.4 -6.4L-4 .8h3.6L-1.4 6.4 4 -.8H.4z'],
+    shield: ['M0 -6.4l5.4 2.2v4.2C5.4 3.4 3.2 5.6 0 6.6-3.2 5.6-5.4 3.4-5.4 0v-4.2z'],
+    doc:    ['M-4.6 -6.4h6l3.2 3.2v9.6h-9.2z', 'M1.4 -6.4v3.2h3.2', 'M-2.4 2l1.6 1.6L2.4 .4'],
+    chart:  ['M-6 6h12', 'M-3.6 6V-.6M0 6v-6.6M3.6 6V2.2']
+  };
+
+  /* 4 identity/knowledge layers inner, 6 operational layers outer */
+  const layout = [
+    { r:132, a:225 }, { r:132, a:315 }, { r:132, a:45 }, { r:132, a:135 },
+    { r:238, a:-90 }, { r:238, a:-30 }, { r:238, a:30 },
+    { r:238, a:90 },  { r:238, a:150 }, { r:238, a:210 }
+  ];
+
+  const el = (n, attrs) => {
+    const e = document.createElementNS(svgNS, n);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  };
+
+  btns.forEach((btn, i) => {
+    const L = layout[i], rad = L.a * Math.PI / 180;
+    const x = CX + Math.cos(rad) * L.r, y = CY + Math.sin(rad) * L.r;
+    const nr = L.r === 132 ? 27 : 29;
+
+    /* spoke from core edge to node edge */
+    const x1 = CX + Math.cos(rad) * 66, y1 = CY + Math.sin(rad) * 66;
+    const x2 = CX + Math.cos(rad) * (L.r - nr - 4), y2 = CY + Math.sin(rad) * (L.r - nr - 4);
+    const len = Math.hypot(x2 - x1, y2 - y1);
+    const sp = el('line', { class:'n-spoke', x1, y1, x2, y2, style:'--len:' + len.toFixed(0) });
+    sp.style.transitionDelay = (120 + i * 55) + 'ms';
+    spokeLayer.appendChild(sp);
+
+    /* node */
+    const g = el('g', {
+      class:'n-node', tabindex:'0', role:'button',
+      'aria-label': btn.textContent.trim() + ' — runtime layer'
+    });
+    g.style.transitionDelay = (200 + i * 55) + 'ms';
+    g.appendChild(el('circle', { cx:x, cy:y, r:nr }));
+    (GLYPHS[btn.dataset.glyph] || []).forEach(d => {
+      g.appendChild(el('path', { class:'n-glyph', d, transform:`translate(${x} ${y - 6}) scale(.86)` }));
+    });
+
+    let lx, ly, anchor;
+    if (L.r === 132) {                      // inner ring: label directly under the node
+      lx = x; ly = y + nr + 15; anchor = 'middle';
+    } else {                                // outer ring: label pushed radially outward
+      const lr = L.r + nr + 17, c = Math.cos(rad);
+      lx = CX + c * lr; ly = CY + Math.sin(rad) * lr + (Math.sin(rad) > 0.35 ? 10 : 3);
+      anchor = c > 0.35 ? 'start' : (c < -0.35 ? 'end' : 'middle');
+    }
+    const t = el('text', { x:lx, y:ly, 'text-anchor':anchor });
+    t.textContent = btn.textContent.trim();
+    g.appendChild(t);
+
+    /* one node glyph label inside node */
+    const tag = el('text', { x, y:y + 13, 'text-anchor':'middle', 'font-size':'7' });
+    tag.textContent = String(i + 1).padStart(2, '0');
+    g.appendChild(tag);
+
+    const select = () => setLayer(i, true);
+    g.addEventListener('mouseenter', () => setLayer(i, false));
+    g.addEventListener('click', select);
+    g.addEventListener('focus', () => setLayer(i, false));
+    g.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); }
+    });
+    nodeLayer.appendChild(g);
+    btn._node = g;
+
+    btn.addEventListener('mouseenter', () => setLayer(i, false));
+    btn.addEventListener('focus', () => setLayer(i, false));
+    btn.addEventListener('click', () => setLayer(i, true));
+  });
+
+  const kicker = $('#layerKicker'), name = $('#layerName'), desc = $('#layerDesc');
+  let current = -1;
+  function setLayer(i, isClick){
+    if (i === current) return;
+    current = i;
+    btns.forEach((b, j) => {
+      b.setAttribute('aria-pressed', String(j === i));
+      b._node.classList.toggle('is-active', j === i);
+    });
+    kicker.textContent = 'Runtime layer — ' + String(i + 1).padStart(2,'0') + ' / 10';
+    name.innerHTML = btns[i].textContent.trim();
+    desc.innerHTML = btns[i].dataset.desc;
+    if (isClick) track('runtime_layer_open', { layer: btns[i].textContent.trim() });
+  }
+  setLayer(0, false);
+
+  /* Persona Loop — a single travelling highlight, explainable in one line:
+     it shows that the loop runs continuously, one stage at a time. */
+  if (!REDUCED) {
+    const steps = $$('#loopTrack .loop__step');
+    let k = 0, timer = null;
+    const tick = () => {
+      steps.forEach((s, j) => s.classList.toggle('is-lit', j === k));
+      k = (k + 1) % steps.length;
+    };
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting && !timer) { tick(); timer = setInterval(tick, 1400); }
+      else if (!en.isIntersecting && timer) { clearInterval(timer); timer = null; }
+    }), { threshold:0.2 });
+    io.observe($('#loopTrack'));
+  }
+})();
+
+/* ── §03 <ShowWhileTalking/> ────────────────────────────────────────────── */
+(function choreography(){
+  const caption = $('#caption'), pane = $('#personaPane'), body = $('#screenBody');
+  const nameEl = $('#paneName'), roleEl = $('#paneRole');
+  const label = $('#screenLabel'), lat = $('#latency');
+  if (!caption) return;
+
+  const SCENES = {
+    kitchen: {
+      persona:'Aira', role:'AI Property Advisor · Gallery',
+      screen:'Gallery display · 4K · adjacent to Persona', ms:312,
+      visitor:'What about the kitchen?',
+      says:'It faces north-east, so you get direct light on the counter until about ten. Here is the island at 2.4 metres — and this is what the light does at 7:10.',
+      html:`
+        <h3 class="scr-title">Kitchen — Unit B/1204</h3>
+        <div class="scr-plan">
+          <svg viewBox="0 0 400 175" aria-label="Kitchen plan with north-east light direction">
+            <rect x="14" y="14" width="372" height="147" rx="6" fill="none" stroke="rgba(198,214,219,.26)"/>
+            <rect x="40" y="42" width="130" height="34" rx="3" fill="rgba(233,192,141,.16)" stroke="rgba(233,192,141,.45)"/>
+            <rect x="40" y="104" width="200" height="22" rx="3" fill="none" stroke="rgba(198,214,219,.3)"/>
+            <rect x="264" y="42" width="92" height="84" rx="3" fill="none" stroke="rgba(198,214,219,.3)"/>
+            <path d="M356 30 L392 8" stroke="rgba(233,192,141,.6)" stroke-width="1.4"/>
+            <path d="M340 30 L376 8" stroke="rgba(233,192,141,.4)" stroke-width="1.4"/>
+            <path d="M324 30 L360 8" stroke="rgba(233,192,141,.25)" stroke-width="1.4"/>
+            <text x="48" y="64" font-family="IBM Plex Mono, monospace" font-size="9" fill="#E9C08D" letter-spacing="1">ISLAND 2.4m</text>
+            <text x="272" y="60" font-family="IBM Plex Mono, monospace" font-size="9" fill="#93A4AA" letter-spacing="1">UTILITY</text>
+          </svg>
+        </div>
+        <div class="scr-rows">
+          <div class="scr-row"><b>Orientation</b><span>NORTH-EAST</span></div>
+          <div class="scr-row"><b>Direct light</b><span>06:40 – 10:05</span></div>
+          <div class="scr-row"><b>Chimney</b><span>DUCTED · PROVISIONED</span></div>
+        </div>`
+    },
+    park: {
+      persona:'Aira', role:'AI Property Advisor · Gallery',
+      screen:'Gallery display · 4K · adjacent to Persona', ms:287,
+      visitor:'Anything facing the park?',
+      says:'Three, and only one of them still has a high floor. Tower C, west face — the park is unobstructed because the plot behind it is a school, not a plot.',
+      html:`
+        <h3 class="scr-title">Park-facing · 3 available</h3>
+        <div class="scr-grid">
+          <div class="scr-tile"><span>Tower C · 21st</span><b>3 BHK · 1,840 sq ft</b><span style="color:#69C9B6">Unobstructed</span></div>
+          <div class="scr-tile"><span>Tower C · 9th</span><b>3 BHK · 1,840 sq ft</b><span>Partial · podium</span></div>
+          <div class="scr-tile"><span>Tower A · 6th</span><b>2 BHK · 1,240 sq ft</b><span>Partial · trees</span></div>
+        </div>
+        <div class="scr-rows">
+          <div class="scr-row"><b>Why the view holds</b><span>SCHOOL PLOT · NO FSI LEFT</span></div>
+          <div class="scr-row"><b>Next step offered</b><span>SITE VISIT · SAT 11:00</span></div>
+        </div>
+        <figure class="slot" data-asset-slot="usecase-aira-scene" style="--ar:16/6">
+          <figcaption class="slot__label">SLOT: usecase-aira-scene · 16:6 · view from the 21st, morning</figcaption>
+        </figure>`
+    },
+    cyber: {
+      persona:'Dev', role:'AI Event Representative · Stand H4-12',
+      screen:'Booth display · 4K · stand-left', ms:341,
+      visitor:'Cybersecurity for utilities?',
+      says:'Then the OT side is what matters to you, not the IT side. Here is the segmentation work, the SCADA monitoring, and the incident drill we run with the operations team.',
+      html:`
+        <h3 class="scr-title">Utilities · OT security</h3>
+        <div class="scr-grid">
+          <div class="scr-tile"><span>Module 01</span><b>OT / IT segmentation</b><span>Deployed · NWC</span></div>
+          <div class="scr-tile"><span>Module 02</span><b>SCADA monitoring</b><span>Deployed · NWC</span></div>
+          <div class="scr-tile"><span>Module 03</span><b>Incident drill programme</b><span>Delivered</span></div>
+        </div>
+        <div class="scr-rows">
+          <div class="scr-row"><b>Closest reference</b><span>NATIONAL WATER UTILITY</span></div>
+          <div class="scr-row"><b>Next step offered</b><span>12-MIN TECHNICAL DEMO</span></div>
+        </div>
+        <figure class="slot" data-asset-slot="usecase-dev-scene" style="--ar:16/6">
+          <figcaption class="slot__label">SLOT: usecase-dev-scene · 16:6 · stand, visitor mid-conversation</figcaption>
+        </figure>`
+    }
+  };
+
+  const order = ['kitchen','park','cyber'];
+  let token = 0, auto = null, userTouched = false;
+
+  function play(key, fromUser){
+    const s = SCENES[key];
+    if (!s) return;
+    const my = ++token;
+
+    $$('.ask').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.scene === key)));
+    nameEl.textContent = s.persona;
+    roleEl.textContent = s.role;
+    label.textContent = s.screen;
+
+    caption.innerHTML =
+      '<p class="caption__line is-visitor">&ldquo;' + s.visitor + '&rdquo;</p>' +
+      '<p class="caption__line is-persona"></p>';
+    const line = $('.is-persona', caption);
+
+    /* latency counts up as the screen recomposes — the point of the section */
+    if (REDUCED) { lat.textContent = s.ms; line.textContent = s.says; }
+    else {
+      let n = 0;
+      const li = setInterval(() => {
+        if (my !== token) return clearInterval(li);
+        n += Math.ceil(s.ms / 14);
+        if (n >= s.ms) { n = s.ms; clearInterval(li); }
+        lat.textContent = n;
+      }, 26);
+
+      /* caption keeps speaking while the screen has already changed */
+      const words = s.says.split(' ');
+      let w = 0;
+      pane.classList.add('is-speaking');
+      const ti = setInterval(() => {
+        if (my !== token) return clearInterval(ti);
+        line.innerHTML = words.slice(0, ++w).join(' ') +
+          (w < words.length ? '<span class="caption__cursor"></span>' : '');
+        if (w >= words.length) { clearInterval(ti); pane.classList.remove('is-speaking'); }
+      }, 46);
+    }
+
+    /* the screen recomposes immediately — before the sentence finishes */
+    body.innerHTML = s.html;
+    body.style.animation = 'none'; void body.offsetWidth; body.style.animation = '';
+
+    if (fromUser) track('demo_scene_play', { scene:key });
+  }
+
+  $$('.ask').forEach(b => b.addEventListener('click', () => {
+    userTouched = true;
+    if (auto) { clearInterval(auto); auto = null; }
+    play(b.dataset.scene, true);
+  }));
+
+  /* gentle auto-cycle the first time the section is seen; stops on interaction */
+  if (!REDUCED) {
+    let i = 0;
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting || userTouched || auto) return;
+      play(order[i], false);
+      auto = setInterval(() => {
+        if (userTouched) return clearInterval(auto);
+        i = (i + 1) % order.length;
+        play(order[i], false);
+      }, 9500);
+    }), { threshold:0.35 });
+    io.observe($('#show'));
+  }
+})();
+
+/* ── §05 <PersonaGrid/> ─────────────────────────────────────────────────── */
+(function personas(){
+  $$('.pcard').forEach(card => {
+    const btn = $('.pcard__toggle', card);
+    btn.addEventListener('click', () => {
+      const open = card.dataset.open !== 'true';
+      card.dataset.open = String(open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.firstChild.textContent = open ? 'Close ' : 'Explore ';
+      if (open) track('persona_card_open', { persona: card.dataset.persona });
+    });
+  });
+})();
+
+/* ── §06 <Embodiments/> ─────────────────────────────────────────────────── */
+(function embodiments(){
+  const stage = $('#embDevice'), nameEl = $('#embName'), copy = $('#embCopy'), consts = $('#embConst');
+  if (!stage) return;
+
+  const FIG = '<path class="dv-figure" d="M0 -30a7 7 0 110 14 7 7 0 010-14M-11 -13h22l5 43h-32z" opacity=".8"/>';
+  const D = {
+    holobox: {
+      name:'Spatial display — Holobox',
+      copy:'Life-size presence in a gallery, lobby or stand. The Persona is met at eye level, and the screen beside it carries the answer while it speaks.',
+      c:['Presence, scale, screen real estate','Identity, policy, memory, receipts','Available now'],
+      svg:`<rect class="dv-body" x="96" y="16" width="128" height="188" rx="10"/>
+           <rect class="dv-screen" x="106" y="26" width="108" height="150" rx="6"/>
+           <g transform="translate(160 128)">${FIG}</g>
+           <rect class="dv-body" x="78" y="204" width="164" height="26" rx="8"/>
+           <path class="dv-line" d="M120 230v10h80v-10"/>`
+    },
+    kiosk: {
+      name:'Kiosk',
+      copy:'A standing point of service in a lobby, plant gate or service centre. Same Persona, sized for one person at arm’s length.',
+      c:['Footprint, reach, privacy of the exchange','Identity, policy, memory, receipts','Available now'],
+      svg:`<rect class="dv-body" x="112" y="14" width="96" height="150" rx="8"/>
+           <rect class="dv-screen" x="120" y="22" width="80" height="120" rx="5"/>
+           <g transform="translate(160 100) scale(.62)">${FIG}</g>
+           <circle class="dv-line" cx="160" cy="152" r="4"/>
+           <path class="dv-line" d="M148 164h24l14 66h-52z"/>
+           <rect class="dv-body" x="98" y="230" width="124" height="12" rx="6"/>`
+    },
+    display: {
+      name:'Conventional display',
+      copy:'A screen you already own, on a wall you already have. The cheapest way to put a Persona somewhere and find out whether it earns its place.',
+      c:['Cost, install time, spatial impact','Identity, policy, memory, receipts','Available now'],
+      svg:`<rect class="dv-body" x="42" y="40" width="236" height="140" rx="8"/>
+           <rect class="dv-screen" x="52" y="50" width="216" height="120" rx="4"/>
+           <g transform="translate(120 128) scale(.72)">${FIG}</g>
+           <rect class="dv-screen" x="180" y="66" width="76" height="88" rx="4" opacity=".55"/>
+           <path class="dv-line" d="M160 180v22M132 202h56"/>`
+    },
+    laptop: {
+      name:'Laptop / meeting',
+      copy:'The Persona joins the call. Useful for remote qualification, distributed teams and demos where nobody is in the same room.',
+      c:['Reach beyond the site, one-to-one framing','Identity, policy, memory, receipts','Available now'],
+      svg:`<rect class="dv-body" x="70" y="52" width="180" height="118" rx="7"/>
+           <rect class="dv-screen" x="79" y="61" width="162" height="100" rx="4"/>
+           <g transform="translate(130 128) scale(.62)">${FIG}</g>
+           <rect class="dv-screen" x="176" y="76" width="56" height="66" rx="3" opacity=".55"/>
+           <path class="dv-body" d="M54 170h212l16 26H38z"/>
+           <path class="dv-line" d="M138 182h44"/>`
+    },
+    mobile: {
+      name:'Mobile',
+      copy:'The conversation continues after the visitor leaves the room — same Persona, same memory of what was already discussed.',
+      c:['Continuity after the visit','Identity, policy, memory, receipts','Available now'],
+      svg:`<rect class="dv-body" x="122" y="26" width="76" height="188" rx="12"/>
+           <rect class="dv-screen" x="129" y="40" width="62" height="160" rx="7"/>
+           <g transform="translate(160 118) scale(.5)">${FIG}</g>
+           <path class="dv-line" d="M150 32h20"/>
+           <circle class="dv-line" cx="160" cy="206" r="3"/>`
+    },
+    whatsapp: {
+      name:'WhatsApp',
+      copy:'For most of India and the GCC this is where a follow-up actually gets read. The Persona keeps the thread, the policy and the receipts.',
+      c:['Where the follow-up is read','Identity, policy, memory, receipts','Available now'],
+      svg:`<rect class="dv-body" x="112" y="26" width="96" height="188" rx="12"/>
+           <rect class="dv-screen" x="119" y="42" width="82" height="156" rx="7"/>
+           <rect x="127" y="56" width="52" height="20" rx="6" fill="rgba(198,214,219,.14)" stroke="rgba(198,214,219,.3)"/>
+           <rect x="145" y="84" width="48" height="20" rx="6" fill="rgba(233,192,141,.2)" stroke="rgba(233,192,141,.45)"/>
+           <rect x="127" y="112" width="60" height="28" rx="6" fill="rgba(198,214,219,.14)" stroke="rgba(198,214,219,.3)"/>
+           <rect x="151" y="148" width="42" height="20" rx="6" fill="rgba(233,192,141,.2)" stroke="rgba(233,192,141,.45)"/>
+           <path class="dv-line" d="M127 182h66"/>`
+    },
+    future: {
+      name:'Robotics — with partners',
+      copy:'A Persona that can move through a space is the same Persona. We do not build robots; we make the ones our partners build worth talking to.',
+      c:['Mobility within the space','Identity, policy, memory, receipts','Roadmap — partner-led'],
+      svg:`<g class="dv-dash">
+             <rect x="126" y="34" width="68" height="54" rx="14" fill="none"/>
+             <path d="M160 88v54M124 104h72M124 104l-14 44M196 104l14 44"/>
+             <path d="M138 142h44l8 72h-60z" fill="none"/>
+             <circle cx="146" cy="58" r="5"/><circle cx="174" cy="58" r="5"/>
+           </g>`
+    }
+  };
+
+  function set(key, fromUser){
+    const d = D[key]; if (!d) return;
+    $$('.emb__tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.emb === key)));
+    nameEl.textContent = d.name;
+    copy.textContent = d.copy;
+    consts.innerHTML =
+      '<div><dt>What changes</dt><dd>' + d.c[0] + '</dd></div>' +
+      '<div><dt>What never changes</dt><dd>' + d.c[1] + '</dd></div>' +
+      '<div><dt>Status</dt><dd>' + d.c[2] + '</dd></div>';
+    stage.innerHTML = '<svg viewBox="0 0 320 260" role="img" aria-label="' + d.name + '">' + d.svg + '</svg>';
+    stage.style.animation = 'none'; void stage.offsetWidth; stage.style.animation = '';
+    if (fromUser) track('embodiment_select', { embodiment:key });
+  }
+
+  $$('.emb__tab').forEach(t => t.addEventListener('click', () => set(t.dataset.emb, true)));
+  set('holobox', false);
+})();
+
+/* ── §10 <DemandCapture/> — client-side validation only ─────────────────── */
+(function demoForm(){
+  const form = $('#demoForm'); if (!form) return;
+  const status = $('#formStatus');
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const FREE = /@(gmail|yahoo|hotmail|outlook|proton(mail)?|icloud)\./i;
+
+  const fail = (input, msg) => {
+    const field = input.closest('.field');
+    field.dataset.invalid = 'true';
+    $('[data-err-for="' + input.id + '"]').textContent = msg;
+    input.setAttribute('aria-invalid','true');
+  };
+  const clear = input => {
+    const field = input.closest('.field');
+    field.dataset.invalid = 'false';
+    $('[data-err-for="' + input.id + '"]').textContent = '';
+    input.removeAttribute('aria-invalid');
+  };
+
+  form.addEventListener('input', e => { if (e.target.id) clear(e.target); });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    status.textContent = '';
+    let firstBad = null;
+
+    const need = ['f-name','f-company','f-usecase','f-region'];
+    need.forEach(id => {
+      const el = $('#' + id); clear(el);
+      if (!el.value.trim()) { fail(el, 'Required'); firstBad = firstBad || el; }
+    });
+
+    const email = $('#f-email'); clear(email);
+    if (!email.value.trim())        { fail(email, 'Required'); firstBad = firstBad || email; }
+    else if (!EMAIL.test(email.value)) { fail(email, 'Check this address'); firstBad = firstBad || email; }
+    else if (FREE.test(email.value))   { fail(email, 'Please use your work email'); firstBad = firstBad || email; }
+
+    if (firstBad) { firstBad.focus(); track('demo_form_invalid', { field:firstBad.id }); return; }
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    track('demo_form_submit', data);
+
+    // TODO: wire endpoint — POST `data` to the CRM intake route in phase 2.
+    //       Nothing is transmitted from this build.
+    console.log('[demo request — not sent, no endpoint wired]', data);
+
+    status.textContent = 'Received locally — endpoint not yet wired (see TODO).';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
